@@ -1,9 +1,7 @@
-Coming Soon
+* [Home](Home)
 
-* [Page2](/briandelmsft/SentinelAutomationModules/wiki/Page2)
+* [Deployment](Deployment)
 
-* [Page2](Page2)
+* [Modules](Modules)
 
-* [Page2](/Page2)
-  
-  *  [Modules](/Modules/)
+* [Example Use Case](Example)
