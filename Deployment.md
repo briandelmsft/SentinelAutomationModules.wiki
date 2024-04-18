@@ -39,7 +39,7 @@ After the STAT template is deployed it will need to be granted permissions to va
 
 ### Grant Permissions
 
-To grant permissions to STAT, use the PowerShell script [GrantPermissions.ps1](/briandelmsft/SentinelAutomationModules/blob/statv2_preview/Deploy/GrantPermissions.ps1).  
+To grant permissions to STAT, use the PowerShell script [GrantPermissions.ps1](/briandelmsft/SentinelAutomationModules/blob/main/Deploy/GrantPermissions.ps1).  
 
 The following modifications will need to be made to the script prior to execution:
 
