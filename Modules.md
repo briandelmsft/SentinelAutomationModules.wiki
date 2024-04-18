@@ -10,7 +10,7 @@ Automation Modules make it easier to perform routine triage tasks by using a pre
 * [Kusto Query Language (KQL)](#Kusto-Query-Language-KQL)
 * [Microsoft Defender for Cloud Apps (MCAS)](#Microsoft-Defender-for-Cloud-Apps-MCAS)
 * [Microsoft Defender for Endpoint](#Microsoft-Defender-for-Endpoint)
-* [Microsoft 365 Out of Office](#Microsoft-365-Out-of-Office)
+* [Out of Office](#Out-of-Office)
 * [Microsoft Sentinel Related Alerts](#Microsoft-Sentinel-Related-Alerts)
 * [Microsoft Sentinel Threat Intelligence](#Microsoft-Sentinel-Threat-Intelligence)
 * [Microsoft Sentinel User Entity Behavior Analytics](#Microsoft-Sentinel-User-Entity-Behavior-Analytics)
@@ -492,9 +492,9 @@ The Microsoft Defender for Endpoint module will return the risk score and exposu
 }
 ```
 
-### Microsoft 365 Out of Office
+### Out of Office
 
-The Microsoft 365 Out of Office module (also known as Office 365 Out of Office module) takes user entity data and determines if the user has an Out of Office message set on their Microsoft 365 mailbox.
+The Out of Office module (also known as Office 365 Out of Office module) takes user entity data and determines if the user has an Out of Office message set on their Microsoft 365 mailbox.
 
 #### Supported Entity Types
 * Account
