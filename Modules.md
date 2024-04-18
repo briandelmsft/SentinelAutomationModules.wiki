@@ -9,15 +9,15 @@ Automation Modules make it easier to perform routine triage tasks by using a pre
 * [File Insights](#File-Insights)
 * [Kusto Query Language (KQL)](#Kusto-Query-Language-KQL)
 * [Microsoft Defender for Cloud Apps (MCAS)](#Microsoft-Defender-for-Cloud-Apps-MCAS)
-* Microsoft Defender for Endpoint
-* Office 365 Out of Office
-* Microsoft Sentinel Related Alerts
-* Microsoft Sentinel Threat Intelligence
-* Microsoft Sentinel User Entity Behavior Analytics
-* Microsoft Sentinel Watchlists
-* Risk Scoring
-* Run Playbook
-* Create Incident
+* [Microsoft Defender for Endpoint](#Microsoft-Defender-for-Endpoint)
+* [Microsoft 365 Out of Office](#Microsoft-365-Out-of-Office)
+* [Microsoft Sentinel Related Alerts](#Microsoft-Sentinel-Related-Alerts)
+* [Microsoft Sentinel Threat Intelligence](#Microsoft-Sentinel-Threat-Intelligence)
+* [Microsoft Sentinel User Entity Behavior Analytics](#Microsoft-Sentinel-User-Entity-Behavior-Analytics)
+* [Microsoft Sentinel Watchlists](#Microsoft-Sentinel-Watchlists)
+* [Risk Scoring](#Risk-Scoring)
+* [Run Playbook](#Run-Playbook)
+* [Create Incident](#Create-Incident)
 
 ### Base Module
 
@@ -339,7 +339,7 @@ SecurityIncident
 
 ### Microsoft Defender for Cloud Apps \(MCAS\)
 
-The Microsoft Defender for Cloud Apps (formally known as Microsoft Cloud App Security) module will get the (investigation score)[https://docs.microsoft.com/en-us/cloud-app-security/tutorial-ueba#understand-the-investigation-priority-score] of the account entities of the incident along with the history of that score and trending information. 
+The Microsoft Defender for Cloud Apps (formally known as Microsoft Cloud App Security) module will get the [investigation score](https://docs.microsoft.com/en-us/cloud-app-security/tutorial-ueba#understand-the-investigation-priority-score) of the account entities of the incident along with the history of that score and trending information. 
 
 #### Supported Entity Types
 * Account
@@ -350,7 +350,7 @@ The Microsoft Defender for Cloud Apps (formally known as Microsoft Cloud App Sec
 |---|---|---|
 |BaseModuleBody|Body (dynamic content)|The Body should be selected from the Dynamic content of the Base-Module response|
 |AddIncidentComments|True/False (Default:True)|When set to true, the results of the query will be added to the Sentinel Incident Comments|
-|TopUserThreshold|Top user threshold (integer)|Return how many users are a part of the top X of account ordered by investigation score (X being the Top user threshold)|
+|TopUserThreshold|0-100 (integer)|Return how many users are a part of the top X of account ordered by investigation score (X being the Top user threshold)|
 |ScoreThreshold|Score (integer)|Minimum investigation score for a user|
 
 #### Return Properties
@@ -366,7 +366,7 @@ The Microsoft Defender for Cloud Apps (formally known as Microsoft Cloud App Sec
 |ModuleName|The internal Name of the Playbook|
 |DetailedResults|An array of user with their respective score|
 
-## Sample Return
+#### Sample Return
 
 ```
 {
@@ -410,34 +410,676 @@ The Microsoft Defender for Cloud Apps (formally known as Microsoft Cloud App Sec
 
 The Microsoft Defender for Endpoint module will return the risk score and exposure level from Microsoft Defender for Endpoint of all the machines on which a user logged on interactively and for all machines with specified IP addresses.
 
-### Office 365 Out of Office
+#### Supported Entity Types
+* Accounts (if the accounts have objectSid available)
+* IPs
+* Hosts (using the MdatpDeviceId if present, else construct the FQDN from the raw entitiy)
 
-The Out Of Office module takes user entity data and determines if the user has an Out of Office message set on their Office 365 mailbox.
+#### Module Parameters
+
+|Parameter|Expected Values|Description|
+|---|---|---|
+|BaseModuleBody|Body (dynamic content)|The Body should be selected from the Dynamic content of the Base-Module response|
+|AddIncidentComments|True/False (Default:True)|When set to true, the results of the query will be added to the Sentinel Incident Comments|
+|LookbackInDays|1-30|This defines how far back to look through the DeviceLogonEvents table in Microsoft Defender for Endpoint|
+
+#### Return Properties
+
+|Property|Description|
+|---|---|
+|AnalyzedEntities|Number of entities analyzed in the module|
+|UsersHighestRiskScore|The highest risk score found for all machines of a specific user|
+|UsersHighestExposureLevel|The highest exposure level found for all machines of a specific user|
+|IPsHighestExposureLevel|The highest risk score level found for all machines with a specific IP|
+|IPsHighestRiskScore|The highest exposure level found for all machines with a specific IP|
+|HostsHighestExposureLevel|The highest risk score level found for all hosts matching the MdatpDeviceId or the FQDN|
+|HostsHighestRiskScore|The highest exposure level found for all hosts matching the MdatpDeviceId or the FQDN|
+|ModuleName|The internal Name of the Playbook|
+|DetailedResults|An array of the accounts and IPs analyzed|
+
+#### Sample Return
+
+```
+{
+    "AnalyzedEntities": 4,
+    "IPsHighestExposureLevel": "Unknown",
+    "IPsHighestRiskScore": "Unknown",
+    "UsersHighestExposureLevel": "Medium",
+    "UsersHighestRiskScore": "High",
+    "HostsHighestExposureLevel": "Medium",
+    "HostsHighestRiskScore": "Low",
+    "ModuleName": "MDEModule",
+    "DetailedResults":
+    {
+        "Accounts": [
+        {
+            "UserDevices": [],
+            "UserHighestExposureLevel": "Unknown",
+            "UserHighestRiskScore": "Unknown",
+            "UserId": "102b4fab-0a2e-43d4-9885-5a78ae6772a8",
+            "UserPrincipalName": "bob@contoso.com",
+            "UserSid": "S-1-5-21-1703388146-2621323185-1663833956-49112"
+        },
+        {
+            "UserHighestExposureLevel": "Medium",
+            "UserHighestRiskScore": "High",
+            "UserId": "ff2b4fab-0a2e-43d4-ed85-5a78ae6714a8",
+            "UserPrincipalName": "alice@contoso.com",
+            "UserSid": "S-1-5-21-1703388146-2621323185-1663833956-1111",
+            "UserDevices": [
+            {
+                "id": "d8992d10a94d4aad9ffe4853823456501544d300",
+                "computerDnsName": "client1.contoso.com",
+                "riskScore": "High",
+                "exposureLevel": "Low"
+            },
+            {
+                "id": "12392d10a94d4aad9ffe4853823456501544d3e4",
+                "computerDnsName": "client2.contoso.com",
+                "riskScore": "Low",
+                "exposureLevel": "Medium"
+            }]
+        }],
+        "IPs": [],
+        "Hosts": [
+        {
+            "id": "b9e57eb3ab888957a952f2b9fedd719264f5dbd9",
+            "computerDnsName": "server91.contoso.com",
+            "riskScore": "Low",
+            "exposureLevel": "Medium"
+        }]
+    }
+}
+```
+
+### Microsoft 365 Out of Office
+
+The Microsoft 365 Out of Office module (also known as Office 365 Out of Office module) takes user entity data and determines if the user has an Out of Office message set on their Microsoft 365 mailbox.
+
+#### Supported Entity Types
+* Account
+
+#### Module Parameters
+
+|Parameter|Expected Values|Description|
+|---|---|---|
+|BaseModuleBody|Body (dynamic content)|The Body should be selected from the Dynamic content of the Base-Module response|
+|AddIncidentComments|True/False (Default:True)|When set to true, the results of the query will be added to the Sentinel Incident Comments|
+
+#### Return Properties
+
+|Property|Description|
+|---|---|
+|AllUsersInOffice|true/false if all checked users have Automatic Replies disabled|
+|AllUsersOutOfOffice|true/false if all checked users have Automatic Replies enabled|
+|DetailedResults|An array of Automatic Reply information for by user|
+|UsersInOffice|Integer representing number of users with Automatic Replies disabled|
+|UsersOutOfOffice|Integer representing number of users with Automatic Replies enabled|
+|UsersUnknown|Integer representing number of users with an unknown Automatic Replies status, this could be due to the user not having a mailbox in Microsoft 365 or other issues|
+
+#### Sample Return
+
+```
+{
+  "AllUsersInOffice": true,
+  "AllUsersOutOfOffice": false,
+  "DetailedResults": [
+    {
+      "ExternalMessage": "",
+      "InternalMessage": "",
+      "OOFStatus": "disabled",
+      "UPN": "user1@contoso.com"
+    }
+  ],
+  "UsersInOffice": 1,
+  "UsersOutOfOffice": 0,
+  "UsersUnknown": 0
+}
+```
+
 
 ### Microsoft Sentinel Related Alerts
 
 The Related Alerts module takes the incident entity data and determines if other alerts about those same entities exist in Microsoft Sentinel within a specified timeframe.
 
+#### Supported Entity Types
+* Account
+* Host
+* IP Address
+
+#### ModuleParameters
+
+|Parameter|Expected Values|Description|
+|---|---|---|
+|Base Module Body|Body (dynamic content)|The Body should be selected from the Dynamic content of the Base-Module response|
+|AddIncidentComments|True/False (Default:True)|When set to true, the results of the query will be added to the Sentinel Incident Comments|
+|AddIncidentTask|True/False (Default:False)|When set to true, a task will be added to the Sentinel incident to review the query results if results are found.|
+|AlertKQLFilter|KQL Statement (Default:none)|Optionally, a KQL statement can be added to filter out alerts you want to exclude from this module, see Alert Filtering below for more inforomation|
+|CheckAccountEntityMatches|True/False (Default:True)|When set to true, the module will look for related alerts based on the Account entity type|
+|CheckHostEntityMatches|True/False (Default:True)|When set to true, the module will look for related alerts based on the Host entity type|
+|CheckIPEntityMatches|True/False (Default:True)|When set to true, the module will look for related alerts based on the IP entity type|
+|IncidentTaskInstructions|Markdown Text|A list of instructions you want to include in the task|
+|LookbackInDays|1-90|This defines how far back to look through the SecurityAlert tables in Sentinel|
+
+##### Alert Filtering
+
+Some alerts in the SecurityAlert table may be of limited security value when performing an automated triage and you may want to filter them out so they are not considered.  The AlertKQLFilter property of this module allows you to add an optional KQL filter to limit the alerts that are returned by this module.  This filter only supports adding one or more ```| where``` statements, though other KQL may work, modifying the returned columns (reducing columns, adding columns, renaming) may cause the module to fail or produce unexpected results.
+
+The AlertKQLFilter is applied in the KQL query after the most recent version of the alert has been returned and the entities array has been expanded using an mv-expand.  To test a filter statement in Log search, use this KQL statement to test and place your filter at the end.  Other filters, not shown below, are applied automatically in the module, such as only returning alerts that match the incidents account or ip entities.
+
+```
+SecurityAlert 
+| where TimeGenerated > ago(14d) 
+| summarize arg_max(TimeGenerated, *) by SystemAlertId 
+| where SystemAlertId !in (currentIncidentAlerts) or isFusionIncident
+| mv-expand todynamic(Entities) 
+```
+
+#### Return Properties
+
+|Property|Description|
+|---|---|
+|AllTactics|An array of unique MITRE tactics including all tactics linked directly to the incident as well as any found in related alerts|
+|AllTacticsCount|Count of unique MITRE tactics from AllTactics|
+|DetailedResults|An array of each related alert that was found|
+|HighestSeverityAlert|The severity of the highest severity alert found (High, Medium, Low or Informational)|
+|ModuleName|The internal Name of the Playbook|
+|RelatedAlertsCount|Number of related alerts found. This number may exceed the sum of other related alert counts as an alert may be related to more than one entity type.|
+|RelatedAlertsFound|true/false indicating if related alerts were found|
+|RelatedAccountAlertsCount|Number of alerts related to account entity found|
+|RelatedAccountAlertsFound|true/false indicating if alerts related to account entity were found|
+|RelatedHostAlertsCount|Number of alerts related to host entity found|
+|RelatedHostAlertsFound|true/false indicating if alerts related to host entity were found|
+|RelatedIPAlertsCount|Number of alerts related to ip entity found|
+|RelatedIPAlertsFound|true/false indicating if alerts related to ip entity were found|
+
+#### Sample Return
+
+```
+{
+  "AllTactics": ["InitialAccess","Impact"],
+  "AllTacticsCount": 2,
+  "DetailedResults": [
+    {
+      "StartTime": "2021-11-03T12:16:29.541Z",
+      "DisplayName": "Alert1",
+      "AlertSeverity": "Informational",
+      "SystemAlertId": "55d2036d-e471-4210-bfcd-fead43b85cf8",
+      "ProviderName": "ASI Scheduled Alerts",
+      "Tactics": "InitialAccess",
+      "AccountEntityMatch": true,
+      "IPEntityMatch": true,
+      "HostEntityMatch": true
+    },
+    {
+      "StartTime": "2021-11-01T20:23:45.386Z",
+      "DisplayName": "Alert2",
+      "AlertSeverity": "Informational",
+      "SystemAlertId": "5342baa5-531d-7496-6f5f-b3e9c4a077dd",
+      "ProviderName": "ASI Scheduled Alerts",
+      "Tactics": "Impact",
+      "AccountEntityMatch": true,
+      "IPEntityMatch": false,
+      "HostEntityMatch": true
+    }
+  ],
+  "HighestSeverityAlert": "Informational",
+  "ModuleName": "RelatedAlerts",
+  "RelatedAccountAlertsCount": 2,
+  "RelatedAccountAlertsFound": true,
+  "RelatedAlertsCount": 2,
+  "RelatedAlertsFound": true,
+  "RelatedHostAlertsCount": 2,
+  "RelatedHostAlertsFound": true,
+  "RelatedIPAlertsCount": 1,
+  "RelatedIPAlertsFound": true
+}
+```
+
 ### Microsoft Sentinel Threat Intelligence
 
-The Threat Intelligence module takes the incident entities and allows you to cross refernce them against data in the ThreatIntelligenceIndicator table.
+The Threat Intelligence module takes the incident entities and allows you to cross reference them against data in the [ThreatIntelligenceIndicator table](https://learn.microsoft.com/en-us/azure/sentinel/understand-threat-intelligence).
+
+
+#### Supported Entity Types
+* IP
+* Domain
+* URL
+* FileHash
+
+#### Module Parameters
+
+|Parameter|Expected Values|Description|
+|---|---|---|
+|BaseModuleBody|Body (dynamic content)|The Body should be selected from the Dynamic content of the Base-Module response|
+|AddIncidentComments|True/False (Default:True)|When set to true, the results of the query will be added to the Sentinel Incident Comments|
+|AddIncidentTask|True/False (Default:False)|When set to true, a task will be added to the Sentinel incident to review the query results if results are found.|
+|CheckDomains|True/False (Default:True)|Check Domain Entities for Threat Intelligence Matches|
+|CheckFileHashes|True/False (Default:True)|Check File Hash Entities for Theat Intelligence Matches|
+|CheckIPs|True/False (Default:True)|Check IP Entities for Threat Intelligence Matches|
+|CheckURLs|True/False (Default:True)|Check URL Entities for Threat Intelligence Matches|
+|IncidentTaskInstructions|Markdown Text|A list of instructions you want to include in the task|
+|LookbackInDays|(Default:14)|This defines how far back to look through the ThreatIntelligenceIndicators table in Sentinel.  All active threat intel is included when looking back the default 14 days.|
+
+#### Return Properties
+
+|Property|Description|
+|---|---|
+|AnyTIFound|true/false if any Threat Intelligence was found for any indicator type|
+|DetailedResults|An array of Threat Intelligence that was matched with the incident entities|
+|DomainEntitiesCount|Count of Domain Entities in Incident|
+|DomainEntitiesWithTI|Count of Domain Entities with Threat Intelligence matches|
+|DomainTIFound|true/false if Domain Threat Intelligence was found|
+|FileHashEntitiesCount|Count of FileHash Entities in Incident|
+|FileHashEntitiesWithTI|Count of FileHash Entities with Threat Intelligence matches|
+|FileHashTIFound|true/false if FIleHash Threat Intelligence was found|
+|IPEntitiesCount|Count of IP Entities in Incident|
+|IPEntitiesWithTI|Count of IP Entities with Threat Intelligence matches|
+|IPTIFound|true/false if IP Threat Intelligence was found|
+|ModuleName|The internal Name of the Playbook|
+|TotalTIMatchCount|Count of all Threat Intelligence matches|
+|URLEntitiesCount|Count of URL Entities in Incident|
+|URLEntitiesWithTI|Count of URL Entities with Threat Intelligence matches|
+|URLTIFound|true/false if URL Threat Intelligence was found|
+
+#### Sample Return
+
+```
+{
+  "AnyTIFound": true,
+  "DetailedResults": [
+    {
+      "TIType": "IP",
+      "TIData": "40.126.28.11",
+      "SourceSystem": "Azure Sentinel",
+      "Description": "TestingOnly Benign IP",
+      "ThreatType": "benign",
+      "ConfidenceScore": 0,
+      "IndicatorId": "73F782D74E5A8D0A144076FCEF875D2ED16A59EBC15E1A0053D9BEFBB7C35F8D"
+    },
+    {
+      "TIType": "URL",
+      "TIData": "https://www.contoso.com/folder/index.aspx",
+      "SourceSystem": "Azure Sentinel",
+      "Description": "TestingOnly-BenignUrl",
+      "ThreatType": "benign",
+      "ConfidenceScore": 0,
+      "IndicatorId": "6090F19551C4B7C7B5F7DEE6B1FC79B4457B3ACD6928313A860815190BC160D6"
+    },
+    {
+      "TIType": "Domain",
+      "TIData": "contoso.com",
+      "SourceSystem": "Azure Sentinel",
+      "Description": "BenignThreat-Testing only",
+      "ThreatType": "benign",
+      "ConfidenceScore": 0,
+      "IndicatorId": "EAB98E3ED850F21B5F23905E905B0338FC37B11D82428741F15F4505E9BDF9DA"
+    }
+  ],
+  "DomainEntitiesCount": 1,
+  "DomainEntitiesWithTI": 1,
+  "DomainTIFound": true,
+  "FileHashEntitiesCount": 1,
+  "FileHashEntitiesWithTI": 0,
+  "FileHashTIFound": false,
+  "IPEntitiesCount": 1,
+  "IPEntitiesWithTI": 1,
+  "IPTIFound": true,
+  "ModuleName": "TIModule",
+  "TotalTIMatchCount": 3,
+  "URLEntitiesCount": 1,
+  "URLEntitiesWithTI": 1,
+  "URLTIFound": true
+}
+```
+
 
 ### Microsoft Sentinel User Entity Behavior Analytics
 
-The UEBA module allows you to take user entity data and lookup those users in the BehaviorAnalytics table to identity activities performed by the user that deviate from their previous patterns of behavior.
+The UEBA module allows you to take user entity data and lookup those users in the [BehaviorAnalytics table](https://learn.microsoft.com/en-us/azure/sentinel/identify-threats-with-entity-behavior-analytics) to identity activities performed by the user that deviate from their previous patterns of behavior.
+
+#### Supported Entity Types
+* Account
+
+#### Trigger Parameters
+
+|Parameter|Expected Values|Description|
+|---|---|---|
+|BaseModuleBody|Body (dynamic content)|The Body should be selected from the Dynamic content of the Base-Module response|
+|AddIncidentComments|Yes/No|When set to yes, the results of the query will be added to the Sentinel Incident Comments|
+|AddIncidentTask|True/False (Default:False)|When set to true, a task will be added to the Sentinel incident to review the query results if results are found.|
+|IncidentTaskInstructions|Markdown Text|A list of instructions you want to include in the task|
+|LookbackInDays|1-90|This defines how far back to look through the UEBA tables in Sentinel|
+|MinimumInvestigationPriority|1-10|Only BehaviourAnalytics records with an InvestirgationPriority of >= this value will be considered|
+
+#### Return Properties
+
+|Property|Description|
+|---|---|
+|AllEntityEventCount|Count of all related BehaviorAnalytics records|
+|AllEntityInvestigationPriorityAverage|Average investigation priority of all related BehaviorAnalytics records|
+|AllEntityInvestigationPriorityMax|Maximum investigation priority of all related BehaviorAnalytics records|
+|AllEntityInvestigationPrioritySum|Sum of investigation priority of all related BehaviorAnalytics records|
+|AnomalyCount|Count of matching account anomalies from the Anomalies table|
+|AnomalyTactics|Array of unique MITRE tactics associated with matching account anomalies|
+|AnomalyTacticsCount|Count of unique MITRE tactics from associated anomalies|
+|DetailedResults|An array of UEBA investigration priority values by UserPrincipalName|
+|InvestigationPrioritiesFound|true if any investigation priorities are found in all related BehaviorAnalytics records, otherwise false|
+|ModuleName|The internal Name of the Playbook|
+|ThreatIntelFound|true/false based on matching threat intelligence in BehaviorAnalytics table|
+|ThreatIntelMatchCount|Count of matching BehaviorAnalytics entries with matching threat intel|
+
+
+#### Sample Return
+
+```
+{
+  "AllEntityEventCount": 222,
+  "AllEntityInvestigationPriorityAverage": 4.031073446327683,
+  "AllEntityInvestigationPriorityMax": 5,
+  "AllEntityInvestigationPrioritySum": 899,
+  "AnomalyCount": 8,
+  "AnomalyTactics": [
+    "Persistence",
+    "DefenseEvasion",
+    "InitialAccess"
+  ],
+  "AnomalyTacticsCount": 3,
+  "DetailedResults": [
+    {
+      "InvestigationPrioritySum": 180,
+      "InvestigationPriorityAverage": 4,
+      "InvestigationPriorityMax": 4,
+      "EventCount": 45,
+      "ThreatIntelMatchCount": 1,
+      "UserPrincipalName": "user1@contoso.com"
+    },
+    {
+      "InvestigationPrioritySum": 719,
+      "InvestigationPriorityAverage": 4.062146892655368,
+      "InvestigationPriorityMax": 5,
+      "EventCount": 177,
+      "ThreatIntelMatchCount": 2,
+      "UserPrincipalName": "user2@contoso.com"
+    }
+  ],
+  "InvestigationPrioritiesFound": true,
+  "ModuleName": "UEBAModule",
+  "ThreatIntelFound": true,
+  "ThreatIntelMatchCount": 3
+}
+```
 
 ### Microsoft Sentinel Watchlists
 
-The Microsoft Sentinel Watchlists module allows you to compare entity data from an incident against a watchlist to determine if that entity is present.  This supports watchlists containing columns with UserPrincipalNames, IP Addresses, or CIDR address blocks.
+The Microsoft Sentinel Watchlists module allows you to compare entity data from an incident against a [watchlist](https://learn.microsoft.com/en-us/azure/sentinel/watchlists) to determine if that entity is present. This supports watchlists containing columns with UserPrincipalNames, IP Addresses, or CIDR address blocks.
+
+#### Supported Entity Types
+* Account (UPN)
+* IP Address
+* Host (FQDN)
+
+> Note: For best results with host entities, the WatchlistKey should be in FQDN format (hostname.contoso.com) although the module will also attempt hostname matches.
+
+#### Module Parameters
+
+|Parameter|Expected Values|Description|
+|---|---|---|
+|BaseModuleBody|Body (dynamic content)|The Body should be selected from the Dynamic content of the Base-Module response|
+|AddIncidentComments|True/False (Default:True)|When set to true, the results of the query will be added to the Sentinel Incident Comments|
+|AddIncidentTask|True/False (Default:False)|When set to true, a task will be added to the Sentinel incident to review the query results if results are found.|
+|IncidentTaskInstructions|Markdown Text|A list of instructions you want to include in the task|
+|WatchlistKey|ColumnName|The column name of the watchlist to match with the entity data, such as the UPN or IP Address.  If the WatchlistKey has a space in it, you must enter the key in the following format: ['Key Name'] |
+|WatchlistKeyDataType|upn, ip, cidr or fqdn|The type of data in the WatchlistKey column.  Use CIDR if the WactchlistKey contains subnets using CIDR notation|
+|WatchlistAlias|Sentinel Watchlist Alias|This is the Alias of the Watchlist in Sentinel you want to check.|
+
+#### Return Properties
+
+|Property|Description|
+|---|---|
+|DetailedResults|An Array of detailed results from each item that was checked against the watchlist|
+|EntitiesAnalyzedCount|Count of entities checked against the watchlist|
+|EntitiesOnWatchlist|True if any entities were found on the watchlist|
+|EntitiesOnWatchlistCount|Count of entities found on the watchlist|
+|ModuleName|The internal Name of the Playbook|
+|WatchListName|Name of the watchlist that was queried|
+
+
+#### Sample Return
+
+```
+{
+  "DetailedResults": [
+    {
+      "OnWatchlist": false,
+      "EntityData": "40.126.28.11"
+    }
+  ],
+  "EntitiesAnalyzedCount": 1,
+  "EntitiesOnWatchlist": false,
+  "EntitiesOnWatchlistCount": 0,
+  "ModuleName": "WatchlistModule",
+  "WatchlistName": "TrustedNetworks"
+}
+```
+
 
 ### Risk Scoring
 
-The Risk Scoring module takes the output from other STAT modules to calculate a relative risk score.  This score can then be consumed by the calling Logic app to define different outcomes based on the score returned.
+The Risk Scoring module takes the output from other STAT modules to calculate a relative risk score. This score can then be consumed by the calling Logic app to define different outcomes based on the score returned.
+
+#### Supported Module Inputs
+
+* Entra ID Risks Module
+* Microsoft Defender for Endpoint Module
+* Related Alerts Module
+* KQL Module
+* Threat Intelligence Module
+* Watchlist Module
+* User Entity Behavior Analytics Module
+* File Module
+* Microsoft Defender for Cloud Apps Module
+* Custom Content Scoring
+
+##### Entra ID Risks Scoring
+
+When scoring Entra ID Risks module the following default scores are assigned based on the user risk level in Entra ID Protection
+
+|Identity Protection Risk Level|Score|
+|---|---|
+|High|10|
+|Medium|5|
+|Low|3|
+|None|0|
+
+> Note: If ScorePerItem=True, the sum of all user scores will be returned.  If ScorePerItem=False, only the score of the highest severity user will be returned.
+
+##### Microsoft Defender for Endpoint Scoring
+
+When scoring the Defender for Endpoint module, the devices risk score will be calcuated from the UsersHighestRiskScore, HostsHighestRiskScore and IPsHighestRiskScore values from the MDE module.  If ScorePerItem=True, the sum of the 3 values will be returned as the risk score, otherwise only the maximum value will be returned.
+
+|MDE HighestRiskScore|Score|
+|---|---|
+|High|10|
+|Medium|5|
+|Low|3|
+|Informational|1|
+
+##### Related Alerts Scoring
+
+When scoring the Related Alerts module consider the following default scores are assigned based on the Alert Severity:
+
+|AlertSeverity|Score|
+|---|---|
+|High|10|
+|Medium|5|
+|Low|3|
+|Informational|1|
+
+> Note: If ScorePerItem=True, the sum of all alert scores will be returned.  If ScorePerItem=False, only the score of the highest severity alert will be returned.
+
+Additionally, a score of 10 is added per unique MITRE tactic associated with the incident and any related alerts.
+
+##### KQL Module Scoring
+
+When scoring the KQL Module if ScorePerItem=True then the returned score will be 5 * ItemCount * ScoreMultiplier.  If ScorePerItem=False the returned score will be 5 * ScoreMultiplier if 1 or more results are returned
+
+##### Threat Intelligence Module Scoring
+
+When scoring the Threat Intelligence Module if ScorePerItem=True then the returned score will be 10 * MatchedTIItemCount * ScoreMultiplier.  If ScorePerItem=False the returned score will be 10 * ScoreMultiplier if 1 or more matching pieces of TI is found
+
+##### Watchlist Module Scoring
+
+When scoring the Watchlist Module if ScorePerItem=True then the returned score will be 10 * WatchlistMatchCount * ScoreMultiplier.  If ScorePerItem=False the returned score will be 10 * ScoreMultiplier if 1 or more watchlist match is found
+
+##### UEBA Module Scoring
+
+Scoring for the UEBA module consists of 3 parts:
+
+|Score Part|Explanation|
+|---|---|
+|InvestigationPriorityMax|The maximum investigation priority score is taken and mulitpled by the ScoreMultiplier|
+|ThreatIntelMatchCount|If realted threat intelligence matches are found in the BehaviorAnalytics table, 10 * ScoreMultiplier is added to the score|
+|AnomalyTacticsCount|If related anomalies around found in the Anomalies table the number of uniqure MITRE tactics is determined and the AnomalyTacticsCount * 10 * ScoreMultiplier is added to the score|
+
+> If ScorePerItem=False, AllEntityInvestigationPriorityMax is used and the global ThreatIntelMatchCount is used instead of the entity level counts.
+
+##### File Module Scoring
+
+When scoring the File Module the calculated score is based on (HashesLinkedToThreatCount * 10 * ScoreMultiplier) + (HashesInvalidSignatureCount * 5 * ScoreMultiplier).  The ScorePerItem setting has no impact on the scoring of this module.
+
+##### MDCA Module Scoring
+
+When scoring the MDCA module, if ScorePerItem=True the score is calculated based on (AboveThresholdCount * 10 * ScoreMultiplier).  If ScorePerItem=False, the score is calculated if the AboveThresholdCount > 0 as (10 * ScoreMultiplier).
+
+##### Custom Content Scoring
+
+In addition to scoring STAT modules, the Scoring module can also incorporate score data from other sources such as 3rd party threat intelligence, 3rd party vulnerability management systems and other Microsoft sources not presently covered by STAT.
+
+To add custom content to the scoring module you will need to retieve the necessary information for your score from the source, determine an appropriate score to assign and then format the message to send to the scoring module.
+
+###### Custom Sample input for Scoring Module
+
+<table>
+<tr><td>Module Input</td><td>Value</td></tr>
+<tr><td>Module Body</td><td>
+
+```json
+{
+   "ModuleName": "Custom",
+   "ScoringData": [
+      {
+         "Score": 5,
+         "ScoreLabel": "Virus Total - Medium Risk"
+      },
+      {
+         "Score": 10,
+         "ScoreLabel": "Custom Vulnerability Management Score"
+      }
+   ]
+}
+```
+
+</td></tr>
+<tr><td>Score Label</td><td>This field is ignored when sending custom data, the label from the JSON data in Module Body will be used</td></tr>
+<tr><td>Score Multiplier</td><td>The Score passed in the Module Body will be multiplied by this value</td></tr>
+<tr><td>Score Per Item</td><td>This field is ignored when sending custom data, all scores in the array will be processed regardless of this setting</td></tr>
+</table>
+
+> Note: Each item in the ScoringData array must include a Score property as an integer. If this property is not included, or it is not an integer the score item will be dropped.
+
+#### Module Parameters
+
+|Parameter|Expected Values|Description|
+|---|---|---|
+|BaseModuleBody|Body (dynamic content)|The Body should be selected from the Dynamic content of the Base-Module response|
+|AddIncidentComments|True/False (Default:True)|When set to true, the results of the scoring module will be added to the Sentinel Incident Comments|
+|ScoringData-ModuleBody|Body (dynamic content)|The *Body* of a supported module you want to score|
+|ScoringData-ScoreLabel|string (Default:ScoredModuleName)|Used to label the score outputs in the comment added to the incident|
+|ScoringData-ScoreMultiplier|Decimal value (Default:1)|Default scores will be multiplied by this value, this can be a negative value which will result in the cumulative score being reduced|
+|ScoreingData-ScorePerItem|true/false (Default:true)|true if you want to score the input on a row level (per alert or record)|
+
+#### Return Properties
+
+|Property|Description|
+|---|---|
+|DetailedResults|An array of each scored item with label and score|
+|TotalScore|Sum of all scored items|
+
+#### Sample Return
+
+```
+{
+  "DetailedResults": [
+    {
+      "Score": 25,
+      "ScoreSource": "Bad Password KQL Query"
+    },
+    {
+      "Score": 10,
+      "ScoreSource": "Related Alerts - Initial Access Incident"
+    },
+    {
+      "Score": 5,
+      "ScoreSource": "Related Alerts - Multiple Password changes"
+    },
+    {
+      "Score": -10,
+      "ScoreSource": "Watchlist - Check for Trusted IP Location"
+    }
+  ],
+  "TotalScore": 30
+}
+```
 
 ### Run Playbook
 
 The Run Playbook module can be used to invoke other Microsoft Sentinel Playbooks.  In situations where you are analyzing an incident using STAT, under certain conditions you may want to initiate other playbooks instead of incorporating the logic of those playbooks into your main STAT triage playbooks.  This module allows you to reuse other playbooks as needed during an incident triage.
 
+#### Supported Entity Types
+* N/A
+
+#### Trigger Parameters
+
+|Parameter|Expected Values|Description|
+|---|---|---|
+|BaseModuleBody|Body (dynamic content)|The Body should be selected from the Dynamic content of the Base-Module response|
+|AddIncidentComments|True/False (Default:True)|When set to true, the start of the Playbook will be logged to the incident comments|
+|LogicAppResourceId|resourceId|The resourceId of the Logic App (Playbook) you want to run against the incident|
+|TenantId|Entra ID (string)|The Entra ID Tenant Id associated with the subscriptions of the Logic App|
+
+#### Return Properties
+
+This module does not return a Body unless there is an error, but a status code is always included in the return.
+
+|Status Code|Description|
+|---|---|
+|200|The called playbook successfully started|
+|500|An error caused the called playbook from starting.  This is usually due to the Run-Playbook managed identity not having Microsoft Sentinel Responder on the Sentinel resource groupp or Microsoft Sentinel (Azure Security Insights) not having the Microsoft Sentinel Automation Contributor role on the resource group where the Playbook is located|
+
+
 ### Create Incident
 
-Allows for the creation of Sentinel incidents from a Sentinel alert where an incident does not already exist.  This is useful when triaging large volumes of low quality alerts to determine which should be elevated to an incident.
+Allows for the creation of Sentinel incidents from a Sentinel alert where an incident does not already exist.  This is useful when triaging large volumes of low-quality alerts to determine which should be elevated to an incident.
+
+> ℹ️ **Note:** Incident creation is only supported when starting from an alert triggered Playbook.
+
+#### Supported Entity Types
+* N/A
+
+#### Module Parameters
+
+|Parameter|Expected Values|Description|
+|---|---|---|
+|Title|Title (string)|Title of the incident|
+|Description|Description (string)|Description of the incident|
+|Severity|Informational\Low\|Medium\|High (string)|The severity of the incident (default is medium)|
+
+#### Return Properties
+
+```
+{
+ "IncidentNumber": 123,
+ "IncidentUrl": "https://..."
+}
+```
