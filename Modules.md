@@ -76,7 +76,7 @@ The Entra ID Risks module (formally known as the Azure Active Directory Risks mo
 
 #### Sample Return
 
-```
+```json
 {
   "AnalyzedEntities": 2,
   "FailedMFATotalCount": 31,
@@ -135,7 +135,7 @@ The File Insights module will check if the entities are found as email attachmen
 
 #### Sample Return
 
-```
+```json
 {
     "AnalyzedEntities": 2,
     "EntitiesAttachmentCount": 0,
@@ -223,7 +223,7 @@ For best results, limit your query results to as few columns of data as possible
 * It is recommended to limit the number of column data returned to what is needed.  Consider the use of project or summarize to do this.
 * When querying Microsoft 365 Security advanced hunting the LookbackInDays parameter is ignored.  To limit your query to a specific time period please include a time filter in your KQL query syntax such as:
 
-```
+```kql
 DeviceLogonEvents
 | where Timestamp > ago(7d)
 ```
@@ -234,7 +234,7 @@ To send a query Azure Data Explorer using this module select *Sentinel* in the *
 
 Queries to Azure Data Explorer should be formatted as:
 
-```
+```kql
 adx('https://clustername.kusto.windows.net/DatabaseName').TableName
 ```
 
@@ -270,14 +270,14 @@ If you need to embed a time range in your query, it is recommended to encode the
 
 These tables can be used in your KQL queries in any way you like.  For example, if you wanted to check if any of the users in your Incident have failed to login to Azure AD due to a bad password more than 10 times, you could write a query like this:
 
-```
+```kql
 accountEntities
 | join kind=inner (SigninLogs | where ResultType == 50126 | summarize FailureCount=count() by UserPrincipalName | where FailureCount >= 10) on UserPrincipalName
 ```
 
 If you would prefer to use a where statement instead of a join, the following query would produce a similar result:
 
-```
+```kql
 let UPNs = accountEntities | project UserPrincipalName;
 SigninLogs
 | where UserPrincipalName in (UPNs) and ResultType == 50126
@@ -293,7 +293,7 @@ incidentArmId will contain the string value of the Incident ARM Id such as: '/su
 
 This can be used if you want to retrieve the current incident details in a KQL query, such as the RelatedAnalyticRuleIds, AlertIds or other incident properties
 
-```
+```kql
 SecurityIncident
 | where IncidentUrl endswith incidentArmId
 | summarize arg_max(TimeGenerated, *) by IncidentNumber
@@ -312,7 +312,7 @@ SecurityIncident
 
 #### Sample Return
 
-```
+```json
 {
   "DetailedResults": [
     {
@@ -368,7 +368,7 @@ The Microsoft Defender for Cloud Apps (formally known as Microsoft Cloud App Sec
 
 #### Sample Return
 
-```
+```json
 {
   "AboveThreholdCount": 0,
   "AnalyzedEntities": 1,
@@ -439,7 +439,7 @@ The Microsoft Defender for Endpoint module will return the risk score and exposu
 
 #### Sample Return
 
-```
+```json
 {
     "AnalyzedEntities": 4,
     "IPsHighestExposureLevel": "Unknown",
@@ -519,7 +519,7 @@ The Microsoft 365 Out of Office module (also known as Office 365 Out of Office m
 
 #### Sample Return
 
-```
+```json
 {
   "AllUsersInOffice": true,
   "AllUsersOutOfOffice": false,
@@ -567,7 +567,7 @@ Some alerts in the SecurityAlert table may be of limited security value when per
 
 The AlertKQLFilter is applied in the KQL query after the most recent version of the alert has been returned and the entities array has been expanded using an mv-expand.  To test a filter statement in Log search, use this KQL statement to test and place your filter at the end.  Other filters, not shown below, are applied automatically in the module, such as only returning alerts that match the incidents account or ip entities.
 
-```
+```kql
 SecurityAlert 
 | where TimeGenerated > ago(14d) 
 | summarize arg_max(TimeGenerated, *) by SystemAlertId 
@@ -595,7 +595,7 @@ SecurityAlert
 
 #### Sample Return
 
-```
+```json
 {
   "AllTactics": ["InitialAccess","Impact"],
   "AllTacticsCount": 2,
@@ -684,7 +684,7 @@ The Threat Intelligence module takes the incident entities and allows you to cro
 
 #### Sample Return
 
-```
+```json
 {
   "AnyTIFound": true,
   "DetailedResults": [
@@ -772,7 +772,7 @@ The UEBA module allows you to take user entity data and lookup those users in th
 
 #### Sample Return
 
-```
+```json
 {
   "AllEntityEventCount": 222,
   "AllEntityInvestigationPriorityAverage": 4.031073446327683,
@@ -847,7 +847,7 @@ The Microsoft Sentinel Watchlists module allows you to compare entity data from 
 
 #### Sample Return
 
-```
+```json
 {
   "DetailedResults": [
     {
@@ -1008,7 +1008,7 @@ To add custom content to the scoring module you will need to retieve the necessa
 
 #### Sample Return
 
-```
+```json
 {
   "DetailedResults": [
     {
@@ -1077,7 +1077,7 @@ Allows for the creation of Sentinel incidents from a Sentinel alert where an inc
 
 #### Return Properties
 
-```
+```json
 {
  "IncidentNumber": 123,
  "IncidentUrl": "https://..."
