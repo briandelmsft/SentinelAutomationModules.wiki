@@ -64,6 +64,7 @@ STAT Uses the following permissions
 |---|---|---|
 |Data.Read|Log Analytics API|Execute KQL queries against your Log Analytics workspace|
 |Directory.Read.All|Microsoft Graph API|Read Entra ID data in the Microsoft Graph to resolve/enrich entities|
+|AuditLog.Read.All|Mirosoft Graph API|Read authentication methods and SSPR reports for users|
 |MailboxSettings.Read|Mirosoft Graph API|Read users Out of Office settings|
 |RoleManagement.Read.Directory|Microsoft Graph API|Read privileged role information to enrich user data|
 |IdentityRiskyUser.Read.All|Microsoft Graph API|Read user risk information from Entra ID Identity Protection|
@@ -76,7 +77,7 @@ STAT Uses the following permissions
 
 ### Restrict Calls to STAT Function (optional)
 
-By default the STAT function is protected by a unique Shared Access Signature.  However, there are not any default restrictions on which IP addresses this function can be called from and it is possible to restrict it to only allow calls from Logic Apps custom connectors.
+By default, the STAT function is protected by a unique Shared Access Signature.  However, there are not any default restrictions on which IP addresses this function can be called from, and it is possible to restrict it to only allow calls from Logic Apps custom connectors.
 
 To restrict the STAT Function to only accept calls from the Logic apps custom connector:
 1. Navigate in the Azure Portal to the STAT Function app
