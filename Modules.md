@@ -1034,7 +1034,10 @@ To add custom content to the scoring module you will need to retieve the necessa
 
 ### Run Playbook
 
-The Run Playbook module can be used to invoke other Microsoft Sentinel Playbooks.  In situations where you are analyzing an incident using STAT, under certain conditions you may want to initiate other playbooks instead of incorporating the logic of those playbooks into your main STAT triage playbooks.  This module allows you to reuse other playbooks as needed during an incident triage.
+The Run Playbook module can be used to invoke other Microsoft Sentinel Playbooks. In situations where you are analyzing an incident using STAT, under certain conditions you may want to initiate other playbooks instead of incorporating the logic of those playbooks into your main STAT triage playbooks.  This module allows you to reuse other playbooks as needed during an incident triage.
+
+The identity of the function needs to have the Microsoft Sentinel Playbook Operators role on the logic app you wish to call. 
+
 
 #### Supported Entity Types
 * N/A
@@ -1055,7 +1058,7 @@ This module does not return a Body unless there is an error, but a status code i
 |Status Code|Description|
 |---|---|
 |200|The called playbook successfully started|
-|500|An error caused the called playbook from starting.  This is usually due to the Run-Playbook managed identity not having Microsoft Sentinel Responder on the Sentinel resource groupp or Microsoft Sentinel (Azure Security Insights) not having the Microsoft Sentinel Automation Contributor role on the resource group where the Playbook is located|
+|500|An error caused the called playbook from starting.  This is usually due to the Run-Playbook managed identity not having Microsoft Sentinel Responder on the Sentinel resource group or Microsoft Sentinel (Azure Security Insights) not having the Microsoft Sentinel Automation Contributor role on the resource group where the Playbook is located. This is needed to add a comment.|
 
 
 ### Create Incident
