@@ -1,5 +1,3 @@
-# Coming Soon - Wiki Under Construction
-
 # Microsoft Sentinel Triage AssistanT (STAT) v2
 
 The Microsoft Sentinel Triage AssistanT (STAT) is a Logic Apps Custom Connector that calls on an Azure Function app with a library of Automation [Modules](/Modules) that can be used from Incident or Alert based Microsoft Sentinel playbooks.  The connector and modules simplify automation by moving complex automation tasks into these callable modules so they can be performed consistently and with ease from the Logic Apps Connector.
