@@ -4,9 +4,9 @@ Automation Modules make it easier to perform routine triage tasks by using a pre
 
 ## Available Modules
 
-* Base Module
-* Azure Active Directory Risks
-* File Insights
+* [Base Module](#Base-Module)
+* [Azure Active Directory Risks](#Entra-ID-Risks)
+* [File Insights](#File-Insights)
 * Kusto Query Language (KQL)
 * Microsoft Defender for Cloud Apps (MCAS)
 * Microsoft Defender for Endpoint
@@ -23,7 +23,7 @@ Automation Modules make it easier to perform routine triage tasks by using a pre
 
 The Base module processes incident or alert data and prepares it for consumption by other modules.  This includes enriching entity data with Entra ID lookups and IP data with Geo location information. The base module must be called before any other modules in this solution as it performs important data enrichment and normalization activities that the other modules will use.
 
-#### Suported Entity Types
+#### Supported Entity Types
 * Account
 * IP
 * Host
@@ -43,14 +43,145 @@ The Base module processes incident or alert data and prepares it for consumption
 |MultiTenantConfig|For cross tenant deployments, this carries the necessary tenant information (see [MSSP](MSSP))|
 |VersionCheckType|Major/Minor/Build/None (Default:Build)|Configures what type of STAT updates you will be notified about or disables all notifications|
 
-### Azure Active Directory Risks
+### Entra ID Risks
 
-The Azure Active Directory Risks module will retrieve the level of risk of the users in Azure AD Identity Protection as well as MFA Fraud Reports and MFA Failures.
+The Entra ID Risks module (formally known as the Azure Active Directory Risks module) will retrieve the level of risk of the users in Azure AD Identity Protection as well as [suspicious](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-mfasettings#report-suspicious-activity)/[fraudulent](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-mfasettings#fraud-alert) MFA Reports and MFA Failures.
+
+#### Suported Entity Types
+* Accounts
+
+#### Module Parameters
+
+|Parameter|Expected Values|Description|
+|---|---|---|
+|AddIncidentComments|True/False (Default:True)|When set to true, the results of the query will be added to the Sentinel Incident Comments|
+|AddIncidentTask|True/False (Default:False)|When set to true, a task will be added to the Sentinel incident to review the query results if results are found.|
+|BaseModuleBody|Body (dynamic content)|The Body should be selected from the Dynamic content of the Base-Module response|
+|IncidentTaskInstructions|Markdown Text|A list of instructions you want to include in the task|
+|LookbackInDays|1-90|This defines how far back to look through the SecurityAlert tables in Sentinel|
+|MFAFailureLookup|True/False (Default:True)|This enables the lookup the SigninLogs table for MFA failures|
+|MFAFraudLookup|True/False (Default:True)|This enables the lookup the AuditLogs table for suspicious MFA and MFA fraud reports|
+
+
+#### Return Properties
+
+|Property|Description|
+|---|---|
+|AnalyzedEntities|Returns the number of entities analyzed (returns 0 if no Account entities were found)|
+|HighestRiskLevel|Returns the highest risk level found in Azure AD for all entities(returns unknown if no Account entities were found)|
+|FailedMFATotalCount|Returns the total failed MFA request in the SigninLogs table for all entities (returns 0 if no Account entities were found)|
+|MFAFraudTotalCount|Returns the total MFA fraud reports in the AuditLogs table for all entities (returns 0 if no Account entities were found)|
+|ModuleName|The internal Name of the Playbook|
+|DetailedResults|An array containing the details for each entity|
+
+#### Sample Return
+
+```
+{
+  "AnalyzedEntities": 2,
+  "FailedMFATotalCount": 31,
+  "HighestRiskLevel": "low",
+  "MFAFraudTotalCount": 1,
+  "ModuleName": "AADRisksModule",
+  "DetailedResults": [
+    {
+      "UserFailedMFACount": 0,
+      "UserMFAFraudCount": 1,
+      "UserId": "17de02b6-b883-4f4f-9acd-02ec09d160cd",
+      "UserPrincipalName": "alice@contoso.com",
+      "UserRiskLevel": "none"
+    },
+    {
+      "UserFailedMFACount": 31,
+      "UserMFAFraudCount": 0,
+      "UserId": "7ec8eef7-784d-4afd-91a1-1fd433bfc3ee",
+      "UserPrincipalName": "john@contoso.com",
+      "UserRiskLevel": "low"
+    }
+  ]
+}
+```
 
 ### File Insights
 
 The File Insights module will check if the entities are found as email attachments and will run the FileProfile() function on the provided hashes.
 
+#### Suported Entity Types
+* File
+* FileHash
+
+#### Module Parameters
+
+|Parameter|Expected Values|Description|
+|---|---|---|
+|AddIncidentComments|True/False (Default:True)|When set to true, the results of the query will be added to the Sentinel Incident Comments|
+|Base Module Body|Body (dynamic content)|The Body should be selected from the Dynamic content of the Base-Module response|
+
+#### Return Properties
+
+|Property|Description|
+|---|---|
+|AnalyzedEntities|Number of entities analyzed in the module|
+|EntitiesAttachmentCount|Number of times the entities were found in email attachements|
+|HashedInvalidSignatureCount|Number of hashes of files with no or invalid signatures found|
+|HashesLinkedToThreatCount|Number of hashes of files linked with a known threat found|
+|HashesNotMicrosoftSignedCount|Number of hashes of files not signed by Microsoft found|
+|HashesThreatList|List of known threat for hashes parsed witht the function FileProfile()|
+|MaximumGlobalPrevalence|Highest global prevalence score found in the FileProfile() output|
+|MinimumGlobalPrevalence|Lowest global prevalence score found in the FileProfile() output|
+|ModuleName|The internal Name of the Playbook|
+|DetailedResults|An array of Files and HashFiles|
+
+#### Sample Return
+
+```
+{
+    "AnalyzedEntities": 2,
+    "EntitiesAttachmentCount": 0,
+    "HashedInvalidSignatureCount": 0,
+    "HashesLinkedToThreatCount": 0,
+    "HashesNotMicrosoftSignedCount": 0,
+    "HashesThreatList": [],
+    "MaximumGlobalPrevalence": 948591,
+    "MinimumGlobalPrevalence": 751340,
+    "ModuleName": "FileModule",
+    "DetailedResults": [
+    {
+        "EmailAttachmentCount": 0,
+        "EmailAttachmentFileSize": "",
+        "EmailAttachmentFirstSeen": "",
+        "EmailAttachmentLastSeen": "",
+        "FileName": "",
+        "GlobalFirstSeen": "2018-09-17T22:09:03.4724305Z",
+        "GlobalLastSeen": "2021-11-04T13:34:41.1027033Z",
+        "GlobalPrevalence": 948591,
+        "IsCertificateValid": 1,
+        "MD5": "7353f60b1739074eb17c5f4dddefe239",
+        "Publisher": "Microsoft Corporation",
+        "SHA1": "6cbce4a295c163791b60fc23d285e6d84f28ee4c",
+        "SHA256": "de96a6e69944335375dc1ac238336066889d9ffc7d73628ef4fe1b1b160ab32c",
+        "SignatureState": "SignedValid",
+        "ThreatName": ""
+    },
+    {
+        "EmailAttachmentCount": 0,
+        "EmailAttachmentFileSize": "",
+        "EmailAttachmentFirstSeen": "",
+        "EmailAttachmentLastSeen": "",
+        "FileName": "",
+        "GlobalFirstSeen": "2018-09-18T21:23:46.1435835Z",
+        "GlobalLastSeen": "2021-11-04T13:32:43.879195Z",
+        "GlobalPrevalence": 751340,
+        "IsCertificateValid": 1,
+        "MD5": "ae61d8f04bcde8158304067913160b31",
+        "Publisher": "Microsoft Corporation",
+        "SHA1": "4f4970c3545972fea2bc1984d597fc810e6321e0",
+        "SHA256": "25c8266d2bc1d5626dcdf72419838b397d28d44d00ac09f02ff4e421b43ec369",
+        "SignatureState": "SignedValid",
+        "ThreatName": ""
+    }]
+}
+```
 ### Kusto Query Language (KQL)
 
 The KQL module allows you to run custom KQL queries against Microsoft Sentinel or Microsoft 365 Security Advanced Hunting using the entity data from the Microsoft Sentinel incident.
