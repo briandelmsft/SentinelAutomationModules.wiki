@@ -1073,13 +1073,14 @@ Allows for the creation of Sentinel incidents from a Sentinel alert where an inc
 |---|---|---|
 |Title|Title (string)|Title of the incident|
 |Description|Description (string)|Description of the incident|
-|Severity|Informational\Low\|Medium\|High (string)|The severity of the incident (default is medium)|
+|Severity|Informational\|Low\|Medium\|High (string)|The severity of the incident (default is medium)|
 
 #### Return Properties
 
 ```json
 {
  "IncidentNumber": 123,
- "IncidentUrl": "https://..."
+ "IncidentUrl": "https://...",
+ "IncidentARMId": "/..."
 }
 ```
