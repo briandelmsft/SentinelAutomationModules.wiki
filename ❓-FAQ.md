@@ -10,7 +10,7 @@ There is no upgrade path. The existing playbooks will continue to function, but 
 
 ### Why cannot I see the STAT custom connector in the logic app designer?
 
-The connector is only visible for logic apps created in the same region.
+The connector is only visible for logic apps created in the same region as the connector.
 
 ### Where can I find my Microsoft Defender for Cloud Apps URL?
 
