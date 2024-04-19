@@ -1,6 +1,6 @@
 # Frequently Asked Questions
 
-### Can I use both STATv1 (logic apps modules based) and STATv2 (function modules based)?
+### Can I use both STATv1 (logic apps based modules) and STATv2 (function based modules)?
 
 Yes, you can run both versions of STAT in the same subscription. STATv1 will continue to work. However, STATv2 has improved performance and additional features you might want to consider. 
 
