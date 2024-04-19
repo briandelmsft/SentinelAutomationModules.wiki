@@ -1,0 +1,30 @@
+# Frequently Asked Questions
+
+### Can I use both STATv1 (logic apps modules based) and STATv2 (function modules based)?
+
+Yes, you can run both versions of STAT in the same subscription. STATv1 will continue to work. However, STATv2 has improved performance and additional features you might want to consider. 
+
+### How can I upgrade my existing STATv1 playbooks to use STATv2?
+
+There is no upgrade path. The existing playbooks will continue to function, but you will need to replace the STATv1 actions by STATv2 actions or create a new playbook from scratch that uses STATv2. 
+
+### Why cannot I see the STAT custom connector in the logic app designer?
+
+The connector is only visible for logic apps created in the same region.
+
+### Where can I find my Microsoft Defender for Cloud Apps URL?
+
+During the deployment you are being asked to provide the Microsoft Defender for Cloud Apps URL (formally known as MCAS). You can find this URL from the Defender portal (https://security.microsoft.com) in the Settings section.
+
+<img width="227" alt="image" src="https://github.com/briandelmsft/SentinelAutomationModules/assets/22434561/df8473ba-a6f5-4d07-becb-01285a190abb">
+
+Select Cloud apps and you will see the API URL in the About section.
+
+<img width="360" alt="image" src="https://github.com/briandelmsft/SentinelAutomationModules/assets/22434561/82d1a714-8d79-4d6e-99db-fb640107b7db">
+
+
+
+
+### I do not use Microsoft Defender for Cloud Apps, can I skip the URL during the installation?
+
+You can enter a bogus string in the wizard to validate the deployment. Note that you will then not be able to call the Microsoft Defender for Cloud Apps module. 
