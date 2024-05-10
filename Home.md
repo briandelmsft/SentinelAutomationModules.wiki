@@ -12,6 +12,6 @@ Project goals include:
 
 Many of the Microsoft Sentinel playbook templates available today focus on Notification, Incident Enrichment and Remediation.  This project focuses on the triage and analysis of incidents and alerts to provide additional confidence in the quality before taking actions.  When an incident or alert is determined to be low quality (likely a benign positive), it can be closed or lowered in severity through these automation flows.  When an incident or alert is determined to be of high quality, it can be raised in severity, assigned to an analyst or even trigger a remediation task.
 
-The full solution is available for deployment in the [Deployment](/Deployment) section and module specific documentation can be found in the [Modules](/Modules).
+The full solution is available for deployment in the [Deployment](./Deployment) section and module specific documentation can be found in the [Modules](./Modules).
 
 If you have any questions about this project or would like to provide suggestions to the STAT project maintainers please open an [issue](https://github.com/briandelmsft/SentinelAutomationModules/issues/new/choose).
