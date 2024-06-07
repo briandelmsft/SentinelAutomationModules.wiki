@@ -33,8 +33,11 @@ When your Sentinel playbook is saved in a different resource group than your STA
 
 <img width="303" alt="image" src="https://github.com/briandelmsft/SentinelAutomationModules/assets/22434561/347fef1c-fb65-465b-8fbd-cbe106ffd159">
 
-You can enter the name you want (it will be use to identify the connection of the connectors in the logic app code and saved as an API connection in your current resource group). For the code, you can find it in the STATv2 function resource under **Functions** > **App keys**:
+You can enter the name you want (it will be use to identify the connection of the connectors in the logic app code and saved as an API connection in your current resource group). For the code, you can find it in the STATv2 function resource under **Overview** > **Functions** tab > **modules** > :
 
-<img width="613" alt="image" src="https://github.com/briandelmsft/SentinelAutomationModules/assets/22434561/958bd8fd-8613-4302-8a16-f92682c2948b">
+<img width="485" alt="image" src="https://github.com/briandelmsft/SentinelAutomationModules/assets/22434561/d2c18b6a-14c0-40fe-b50f-03188ef89aed">
+
+
+<img width="482" alt="image" src="https://github.com/briandelmsft/SentinelAutomationModules/assets/22434561/8748114d-7686-4de8-bdee-036720b3b5fa">
 
 You can copy the value of the key directly into your clipboard and then paste it in the **Function code** field of the connector. Note that once you have done that one time in your designer, you will no longer be prompted for future STATv2 calls for all playbooks located in the same resource group. 
