@@ -56,7 +56,7 @@ The GrantPermissions.ps1 script contains 2 types of permissions assignments that
 |Set-APIPermissions|Calls to this function require the user to be either an Entra ID Global Administrator or Entra ID Privileged Role Administrator|
 |Set-RBACPermissions|Calls to this function require the user to be either a Resource Group Owner or User Access Administrator on the Resource Group where Microsoft Sentinel is installed|
 
-> If you do not have a single account with both the necessary Entra ID and Resource group permissions, you can run the Set-APIPermissions and Set-RBACPermissions calls separately under different accounts. In order to do that, when prompting to authenticate to the Graph API, user one account and when prompted to connect to the Azure Management API, use the other account. 
+> If you do not have a single account with both the necessary Entra ID and Resource group permissions, you can run the Set-APIPermissions and Set-RBACPermissions calls separately under different accounts. In order to do that, when prompting to authenticate to the Graph API, use one account and when prompted to connect to the Azure Management API, use the other account. 
 
 STAT Uses the following permissions
 
