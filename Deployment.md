@@ -49,14 +49,14 @@ The following modifications will need to be made to the script prior to executio
 * Set the $STATIdentityName to the name of the identity you chose during STAT deployment.  If using a System assigned managed identity, this will be the name of the Azure Function app
 
 
-The GrantPermissions.ps1 script contains 2 types of permissions assignments that are set via PowerShell Functions.  To execute these functions you will require permission:
+The GrantPermissions.ps1 script contains 2 types of permissions assignments that are set via internal PowerShell functions.  To execute these functions, you will require the following permissions:
 
 |Function|Permissions|
 |---|---|
 |Set-APIPermissions|Calls to this function require the user to be either an Entra ID Global Administrator or Entra ID Privileged Role Administrator|
 |Set-RBACPermissions|Calls to this function require the user to be either a Resource Group Owner or User Access Administrator on the Resource Group where Microsoft Sentinel is installed|
 
-> If you do not have a single account with both the necessary Entra ID and Resource group permissions, you can run the Set-APIPermissions and Set-RBACPermissions calls seperately under different accounts.
+> If you do not have a single account with both the necessary Entra ID and Resource group permissions, you can run the Set-APIPermissions and Set-RBACPermissions calls separately under different accounts. In order to do that, when prompting to authenticate to the Graph API, user one account and when prompted to connect to the Azure Management API, use the other account. 
 
 STAT Uses the following permissions
 
