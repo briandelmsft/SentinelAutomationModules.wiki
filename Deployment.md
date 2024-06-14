@@ -39,15 +39,25 @@ After the STAT template is deployed it will need to be granted permissions to va
 
 ### Grant Permissions
 
-To grant permissions to STAT, use the PowerShell script [GrantPermissions.ps1](/briandelmsft/SentinelAutomationModules/blob/main/Deploy/GrantPermissions.ps1).  
+To grant permissions to STAT, use the PowerShell script [GrantPermissions.ps1](/briandelmsft/SentinelAutomationModules/blob/main/Deploy/GrantPermissions.ps1). We suggest running the script in Cloud Shell due to potential challenges arising from variations in the PowerShell version or the module versions across different environments.
 
-The following modifications will need to be made to the script prior to execution:
+In Cloud Shell, execute the following:
+```powershell
+Invoke-WebRequest -Uri https://aka.ms/mstatgrantscript -OutFile GrantPermissions.ps1
+.\GrantPermissions.ps1 -TenantId <TenantId> -AzureSubscriptionId <AzureSubscriptionId> -SentinelResourceGroupName <SentinelResourceGroupName> -STATIdentityName <STATIdentityName>
+```
+You can also run it in a PowerShell prompt. Possible arguments:
 
-* Set the $TenantID to your [tenant id](https://docs.microsoft.com/azure/active-directory/fundamentals/active-directory-how-to-find-tenant) 
-* Set the $AzureSubscriptionId to the Azure Subscription GUID of the **Microsoft Sentinel** subscription
-* Set the $SentinelResourceGroupName to the Resource Group Name where **Microsoft Sentinel** resides
-* Set the $STATIdentityName to the name of the identity you chose during STAT deployment.  If using a System assigned managed identity, this will be the name of the Azure Function app
+|Arugment|Mandatory|Description|
+|---|---|---|
+|`TenantId`|✅|Refers to the identifier of the tenant in which the identity executing STATv2 is located.|
+|`SubscriptionId`|✅|Azure subscription identifier hosting the Sentinel workspace.|
+|`SentinelResourceGroupName`|✅|Name of the resource group where the Sentinel workspace is located. Note that it is not necessarily the same as the resource group where STATv2 is deployed.|
+|`STATIdentityName`|✅|Name of identity STAT will be running under. If using a System assigned managed identity, this will be the name of the function app (do not include .azurewebsites.net). If using a User Assigned Managed Identity or service principal, this will be the name of that identity.|
+|`SampleLogicAppName`| |Name of the sample logic app if it has been deployed to grant its managed identity Sentinel Responder permissions. It is not mandatory and if not specified the permissions will not be granted to any logic app.|
+|`DeviceCodeFlow`| |Set the device code flow to sign-in to the Graph API and to the Azure Management modules. It is set to $false by default. Note that it is automatically set to $true and it is the only supported mode when the script is running in Azure Cloud Shell.|
 
+### Grant Permissions Internals
 
 The GrantPermissions.ps1 script contains 2 types of permissions assignments that are set via internal PowerShell functions.  To execute these functions, you will require the following permissions:
 
