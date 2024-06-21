@@ -46,6 +46,7 @@ The Base module processes incident or alert data and prepares it for consumption
 ### Entra ID Risks
 
 The Entra ID Risks module (formally known as the Azure Active Directory Risks module) will retrieve the level of risk of the users in Azure AD Identity Protection as well as [suspicious](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-mfasettings#report-suspicious-activity)/[fraudulent](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-mfasettings#fraud-alert) MFA Reports and MFA Failures.
+You need Entra ID P2 licenses to use this module.
 
 #### Suported Entity Types
 * Accounts
