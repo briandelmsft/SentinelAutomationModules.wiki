@@ -239,7 +239,7 @@ Queries to Azure Data Explorer should be formatted as:
 adx('https://clustername.kusto.windows.net/DatabaseName').TableName
 ```
 
-Additionally, you must give the Run-KQLQuery managed identity access to the Database Viewer role on all ADX databases you wish to query.  This is not done by the GrantPermissions.ps1 PowerShell script.
+Additionally, you must give the STAT identity access to the Database Viewer role on all ADX databases you wish to query.  This is not done by the GrantPermissions.ps1 PowerShell script.
 
 > More information on granting permissions in ADX can be found [here](https://learn.microsoft.com/azure/data-explorer/manage-database-permissions)
 
