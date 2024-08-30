@@ -46,9 +46,40 @@ You can copy the value of the key directly into your clipboard and then paste it
 
 STAT has only been tested in Commercial and GCC environments, but all the API endpoints are configurable so most modules should work in any cloud environment.
 
-To use STAT in GCC the MDE and M365 XDR endpoints need to be modified during or post deployment.  All other endpoints are identical to a commercial deployment.
+To use STAT in another cloud verify you are using the correct endpoints in the environment variables of the STAT function app.
 
+#### Commercial
 | Environment Variable | Value |
 |---|---|
+|ARM_ENDPOINT|management.azure.com|
+|GRAPH_ENDPOINT|graph.microsoft.com|
+|LOGANALYTICS_ENDPOINT|api.loganalytics.io|
+|MDE_ENDPOINT|api.securitycenter.microsoft.com|
+|M365_ENDPOINT|api.security.microsoft.com|
+
+#### GCC
+| Environment Variable | Value |
+|---|---|
+|ARM_ENDPOINT|management.azure.com|
+|GRAPH_ENDPOINT|graph.microsoft.com|
+|LOGANALYTICS_ENDPOINT|api.loganalytics.io|
 |MDE_ENDPOINT|api-gcc.securitycenter.microsoft.us|
 |M365_ENDPOINT|api-gcc.security.microsoft.us|
+
+#### GCC-H
+| Environment Variable | Value |
+|---|---|
+|ARM_ENDPOINT|management.usgovcloudapi.net|
+|GRAPH_ENDPOINT|graph.microsoft.us|
+|LOGANALYTICS_ENDPOINT|api.loganalytics.us|
+|MDE_ENDPOINT|api-gov.securitycenter.microsoft.us|
+|M365_ENDPOINT|api-gov.security.microsoft.us|
+
+#### DoD
+| Environment Variable | Value |
+|---|---|
+|ARM_ENDPOINT|management.usgovcloudapi.net|
+|GRAPH_ENDPOINT|dod-graph.microsoft.us|
+|LOGANALYTICS_ENDPOINT|api.loganalytics.us|
+|MDE_ENDPOINT|api-gov.securitycenter.microsoft.us|
+|M365_ENDPOINT|api-gov.security.microsoft.us|
