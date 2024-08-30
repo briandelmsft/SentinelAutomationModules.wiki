@@ -44,7 +44,8 @@ You can copy the value of the key directly into your clipboard and then paste it
 
 ### Does STAT work in GCC, GCC-H or DoD environments?
 
-STAT has only been tested in Commercial and GCC environments, but all the API endpoints are configurable so most modules should work in any cloud environment.
+> [!IMPORTANT]
+> STAT has only been tested and verified to work in Commercial and GCC environments
 
 To use STAT in another cloud verify you are using the correct endpoints in the environment variables of the STAT function app.
 
@@ -74,6 +75,7 @@ To use STAT in another cloud verify you are using the correct endpoints in the e
 |LOGANALYTICS_ENDPOINT|api.loganalytics.us|
 |MDE_ENDPOINT|api-gov.securitycenter.microsoft.us|
 |M365_ENDPOINT|api-gov.security.microsoft.us|
+|AZURE_AUTHORITY_HOST|login.microsoftonline.us|
 
 #### DoD
 | Environment Variable | Value |
@@ -83,3 +85,4 @@ To use STAT in another cloud verify you are using the correct endpoints in the e
 |LOGANALYTICS_ENDPOINT|api.loganalytics.us|
 |MDE_ENDPOINT|api-gov.securitycenter.microsoft.us|
 |M365_ENDPOINT|api-gov.security.microsoft.us|
+|AZURE_AUTHORITY_HOST|login.microsoftonline.us|
