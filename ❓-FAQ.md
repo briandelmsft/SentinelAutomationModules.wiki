@@ -41,3 +41,14 @@ You can enter the name you want (it will be use to identify the connection of th
 <img width="482" alt="image" src="https://github.com/briandelmsft/SentinelAutomationModules/assets/22434561/8748114d-7686-4de8-bdee-036720b3b5fa">
 
 You can copy the value of the key directly into your clipboard and then paste it in the **Function code** field of the connector. Note that once you have done that one time in your designer, you will no longer be prompted for future STATv2 calls for all playbooks located in the same resource group. 
+
+### Does STAT work in GCC, GCC-H or DoD environments?
+
+STAT has only been tested in Commercial and GCC environments, but all the API endpoints are configurable so most modules should work in any cloud environment.
+
+To use STAT in GCC the MDE and M365 XDR endpoints need to be modified during or post deployment.  All other endpoints are identical to a commercial deployment.
+
+| Environment Variable | Value |
+|---|---|
+|MDE_ENDPOINT|api-gcc.securitycenter.microsoft.us|
+|M365_ENDPOINT|api-gcc.security.microsoft.us|
