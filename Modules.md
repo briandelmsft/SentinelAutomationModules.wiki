@@ -660,7 +660,6 @@ The Threat Intelligence module takes the incident entities and allows you to cro
 |CheckIPs|True/False (Default:True)|Check IP Entities for Threat Intelligence Matches|
 |CheckURLs|True/False (Default:True)|Check URL Entities for Threat Intelligence Matches|
 |IncidentTaskInstructions|Markdown Text|A list of instructions you want to include in the task|
-|LookbackInDays|(Default:14)|This defines how far back to look through the ThreatIntelligenceIndicators table in Sentinel.  All active threat intel is included when looking back the default 14 days.|
 
 #### Return Properties
 
