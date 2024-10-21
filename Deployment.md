@@ -103,7 +103,7 @@ To restrict the STAT Function to only accept calls from the Logic apps custom co
 |Priority|100|
 |Description|Allow access from Logic app custom connector|
 |Type|Service Tag|
-|Service Tag|AzureConnector.<YourRegion>|
+|Service Tag|AzureConnectors.&lt;YourRegion&gt;|
 
 7. Click **Add rule**
 
