@@ -12,7 +12,7 @@ There is no upgrade path. The existing playbooks will continue to function, but 
 
 The connector is only visible for logic apps created in the same region as the connector.
 
-### Defender for Cloud Apps module fails
+### Why is the Defender for Cloud Apps module failing?
 
 Microsoft has announced the retirement of the investigation priority score which this module is based on.  The retirement was announced in Message Center MC889532.  As this module is based on this score, it's absence will cause the module to fail with an error such as:
 
