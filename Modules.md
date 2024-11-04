@@ -340,6 +340,9 @@ SecurityIncident
 
 ### Microsoft Defender for Cloud Apps \(MCAS\)
 
+> [!WARNING]
+> The Investigation Priority score used by this module is being retired by Microsoft, as announced in Message Center MC889532.  The use of this module will likely begin to fail in most environments in November 2024.
+
 The Microsoft Defender for Cloud Apps (formally known as Microsoft Cloud App Security) module will get the [investigation score](https://docs.microsoft.com/en-us/cloud-app-security/tutorial-ueba#understand-the-investigation-priority-score) of the account entities of the incident along with the history of that score and trending information. 
 
 #### Supported Entity Types
