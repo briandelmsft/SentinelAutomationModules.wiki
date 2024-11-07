@@ -1,5 +1,15 @@
 # Troubleshooting
 
+### Base Module - Bad Request
+
+The base module returns a Bad Request to the logic app with the following error message `The API call to msgraph with path /v1.0/organization failed with status 403`.
+
+This indicates that the function app executed by did not have sufficient permissions to access the Microsoft Graph.  This is usually caused by one of the following issues:
+
+1. The GrantPermissions.ps1 script either was not run successfully or not run against the correct identity.  Ensure the script is run correctly
+2. The function app has a cached token from prior to the GrnatPermissions.ps1 scripts execution, restart the function app to clear the cache
+3. A delay in processing the permissions in the backend, wait 1-2 hours and try again
+
 ### Why cannot I see the STAT custom connector in the logic app designer?
 
 The connector is only visible for logic apps created in the same region as the connector.
