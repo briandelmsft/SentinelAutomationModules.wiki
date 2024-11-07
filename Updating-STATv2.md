@@ -39,3 +39,7 @@ At this time, no version upgrades require a connector upgrade.  These upgrade st
 ## Adding Permissions
 
 Follow the Grant Permissions steps in the [deployment documentation](Deployment#grant-permissions) to update the permissions.
+
+## Release notes
+
+Release notes for each version of STATv2 can be found [here](https://github.com/briandelmsft/STAT-Function/releases)
