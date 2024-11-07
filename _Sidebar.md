@@ -3,4 +3,6 @@
    
 🏠 [Home]()
 
+💥 [Troubleshooting](Troubleshooting)
+
 ❓ [FAQ](❓-FAQ)
