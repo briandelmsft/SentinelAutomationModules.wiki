@@ -3,6 +3,8 @@
    
 🏠 [Home]()
 
+⚙️ [Deployment](Deployment)
+
 💥 [Troubleshooting](Troubleshooting)
 
 ❓ [FAQ](❓-FAQ)
