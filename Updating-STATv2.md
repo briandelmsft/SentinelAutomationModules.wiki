@@ -5,7 +5,7 @@
 
 In most cases, only a single step is required to update to a new version of STATv2, but in some cases more steps may be required.  The steps required depend on the version you are upgrading from and to.
 
-This table indicates at which versions specific upgrade steps were required. If you are upgrading multiple versions, ensure you look at all intermediate versions to see if additional steps are required.  For example, upgrading from v2.0.1 to v2.0.14 only requires the function app to be upgraded.  However, upgrading from v1.5.0 to v2.0.14 requires both the function app upgrade and permissions to be added.
+This table indicates at which versions specific upgrade steps are required. If you are upgrading multiple versions, ensure you look at all intermediate versions to see if additional steps are required.  For example, upgrading from v2.0.1 to v2.0.14 only requires the function app to be upgraded.  However, upgrading from v1.5.0 to v2.0.14 requires both the function app upgrade and permissions to be added.
 
 |Upgrading to Release|Upgrade Function App|Upgrade Connector|Add Permissions|
 |---|:--:|:---:|:---:|
