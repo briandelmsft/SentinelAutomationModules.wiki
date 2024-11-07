@@ -1,0 +1,27 @@
+# Troubleshooting
+
+### Why cannot I see the STAT custom connector in the logic app designer?
+
+The connector is only visible for logic apps created in the same region as the connector.
+
+### Why is the Defender for Cloud Apps module failing?
+
+Microsoft has announced the retirement of the investigation priority score which this module is based on.  The retirement was announced in Message Center MC889532.  As this module is based on this score, it's absence will cause the module to fail with an error such as:
+
+```json
+{
+    "Error": "Module processing failed, an unknown exception has occurred.",
+    "InvocationId": "170d5892-08cd-4c18-9e2b-5aaf263fa877",
+    "Traceback": [
+        "Traceback (most recent call last):\n",
+        "  File \"/home/site/wwwroot/modules/__init__.py\", line 19, in main\n    return_data = coordinator.initiate_module(module_name=module_name, req_body=req_body)\n",
+        "  File \"/home/site/wwwroot/shared/coordinator.py\", line 21, in initiate_module\n    return_data = mdca.execute_mdca_module(req_body)\n",
+        "  File \"/home/site/wwwroot/modules/mdca.py\", line 50, in execute_mdca_module\n    current_account['ThreatScore'] = 0 if mdcaresults['threatScore'] is None else mdcaresults['threatScore']\n",
+        "KeyError: 'threatScore'\n"
+    ]
+}
+```
+
+Subsequent releases of STAT will address this failure, likely by retiring the module.  This work is being tracked under https://github.com/briandelmsft/STAT-Function/issues/106.
+
+In the interim it is recommended to stop use of this module, including removing it from the risk scoring calculation.
