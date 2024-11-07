@@ -10,6 +10,25 @@ This indicates that the function app executed by did not have sufficient permiss
 2. The function app has a cached token from prior to the GrnatPermissions.ps1 scripts execution, restart the function app to clear the cache
 3. A delay in processing the permissions in the backend, wait 1-2 hours and try again
 
+### Base Module - Unauthorized
+
+The base module returns an Unauthorized error to the logic app with a content length of 0, such as:
+
+```json
+{
+    "statusCode": 401,
+    "headers": {
+        "Date": "Thu, 07 Nov 2024 18:45:04 GMT",
+        "Content-Length": "0"
+    }
+}
+```
+
+This indicates the the function app could not be invoked which is usually due to either:
+
+1. The incorrect function app key is used in the API connection.  See this [FAQ](https://github.com/briandelmsft/SentinelAutomationModules/wiki/%E2%9D%93-FAQ#the-logic-app-designer-wants-the-function-code-to-use-statv2-how-can-i-get-this-code) on obtaining the correct function code.
+2. There is a configuration error in the function app itself, such as an issue in one of the environment variables, a network configuration is blocking access to function app or other issue.  Please review any configuration changes you have made since deployment.
+
 ### Why cannot I see the STAT custom connector in the logic app designer?
 
 The connector is only visible for logic apps created in the same region as the connector.
