@@ -5,6 +5,8 @@
 
 ⚙️ [Deployment](Deployment)
 
+⬆️ [Updating](Updating)
+
 💥 [Troubleshooting](Troubleshooting)
 
 ❓ [FAQ](❓-FAQ)
