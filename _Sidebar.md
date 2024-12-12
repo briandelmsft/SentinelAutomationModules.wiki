@@ -7,6 +7,6 @@
 
 ⬆️ [Updating](Updating)
 
-💥 [Troubleshooting](Troubleshooting---Common%20Errors)
+💥 [Troubleshooting](Troubleshooting-%E2%80%90-Common-Errors)
 
 ❓ [FAQ](❓-FAQ)
