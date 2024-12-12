@@ -43,7 +43,7 @@ The Base module processes incident or alert data and prepares it for consumption
 |MultiTenantConfig|For cross tenant deployments, this carries the necessary tenant information (see [MSSP](MSSP))|
 |VersionCheckType|Major/Minor/Build/None (Default:Build)|Configures what type of STAT updates you will be notified about or disables all notifications|
 
-### Entra ID Risks
+## Entra ID Risks
 
 The Entra ID Risks module (formally known as the Azure Active Directory Risks module) will retrieve the level of risk of the users in Azure AD Identity Protection as well as [suspicious](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-mfasettings#report-suspicious-activity)/[fraudulent](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-mfasettings#fraud-alert) MFA Reports and MFA Failures.
 You need Entra ID P2 licenses to use this module.
@@ -103,7 +103,7 @@ You need Entra ID P2 licenses to use this module.
 }
 ```
 
-### File Insights
+## File Insights
 
 The File Insights module will check if the entities are found as email attachments and will run the [FileProfile()](https://learn.microsoft.com/en-us/microsoft-365/security/defender/advanced-hunting-fileprofile-function?view=o365-worldwide) function on the provided hashes.
 
@@ -184,7 +184,7 @@ The File Insights module will check if the entities are found as email attachmen
     }]
 }
 ```
-### Kusto Query Language \(KQL\)
+## Kusto Query Language \(KQL\)
 
 This module allows you to run custom KQL queries against Microsoft Sentinel, Azure Data Explorer or Microsoft 365 Advanced Hunting.  In these queries you can filter the results based on the entities data from you Microsoft Sentinel Incident
 
@@ -338,10 +338,12 @@ SecurityIncident
 ```
 
 
-### Microsoft Defender for Cloud Apps \(MCAS\)
+## Microsoft Defender for Cloud Apps \(MCAS\)
 
 > [!WARNING]
 > The Investigation Priority score used by this module is being retired by Microsoft, as announced in Message Center MC889532.  The use of this module will likely begin to fail in most environments in November 2024.
+> Subsequent releases of STAT will address this failure, likely by retiring the module.  This work is being tracked under [![Issue 106 badge](https://img.shields.io/github/issues/detail/state/briandelmsft/STAT-Function/106
+)](https://github.com/briandelmsft/STAT-Function/issues/106) and will be included in the next build following the resolution of this issue.
 
 The Microsoft Defender for Cloud Apps (formally known as Microsoft Cloud App Security) module will get the [investigation score](https://docs.microsoft.com/en-us/cloud-app-security/tutorial-ueba#understand-the-investigation-priority-score) of the account entities of the incident along with the history of that score and trending information. 
 
@@ -410,7 +412,7 @@ The Microsoft Defender for Cloud Apps (formally known as Microsoft Cloud App Sec
 }
 ```
 
-### Microsoft Defender for Endpoint
+## Microsoft Defender for Endpoint
 
 The Microsoft Defender for Endpoint module will return the risk score and exposure level from Microsoft Defender for Endpoint of all the machines on which a user logged on interactively and for all machines with specified IP addresses.
 
@@ -496,7 +498,7 @@ The Microsoft Defender for Endpoint module will return the risk score and exposu
 }
 ```
 
-### Out of Office
+## Out of Office
 
 The Out of Office module (also known as Office 365 Out of Office module) takes user entity data and determines if the user has an Out of Office message set on their Microsoft 365 mailbox.
 
@@ -542,7 +544,7 @@ The Out of Office module (also known as Office 365 Out of Office module) takes u
 ```
 
 
-### Microsoft Sentinel Related Alerts
+## Microsoft Sentinel Related Alerts
 
 The Related Alerts module takes the incident entity data and determines if other alerts about those same entities exist in Microsoft Sentinel within a specified timeframe.
 
@@ -640,7 +642,7 @@ SecurityAlert
 }
 ```
 
-### Microsoft Sentinel Threat Intelligence
+## Microsoft Sentinel Threat Intelligence
 
 The Threat Intelligence module takes the incident entities and allows you to cross reference them against data in the [ThreatIntelligenceIndicator table](https://learn.microsoft.com/en-us/azure/sentinel/understand-threat-intelligence).
 
@@ -737,7 +739,7 @@ The Threat Intelligence module takes the incident entities and allows you to cro
 ```
 
 
-### Microsoft Sentinel User Entity Behavior Analytics
+## Microsoft Sentinel User Entity Behavior Analytics
 
 The UEBA module allows you to take user entity data and lookup those users in the [BehaviorAnalytics table](https://learn.microsoft.com/en-us/azure/sentinel/identify-threats-with-entity-behavior-analytics) to identity activities performed by the user that deviate from their previous patterns of behavior.
 
@@ -813,7 +815,7 @@ The UEBA module allows you to take user entity data and lookup those users in th
 }
 ```
 
-### Microsoft Sentinel Watchlists
+## Microsoft Sentinel Watchlists
 
 The Microsoft Sentinel Watchlists module allows you to compare entity data from an incident against a [watchlist](https://learn.microsoft.com/en-us/azure/sentinel/watchlists) to determine if that entity is present. This supports watchlists containing columns with UserPrincipalNames, IP Addresses, or CIDR address blocks.
 
@@ -867,7 +869,7 @@ The Microsoft Sentinel Watchlists module allows you to compare entity data from 
 ```
 
 
-### Risk Scoring
+## Risk Scoring
 
 The Risk Scoring module takes the output from other STAT modules to calculate a relative risk score. This score can then be consumed by the calling Logic app to define different outcomes based on the score returned.
 
@@ -881,7 +883,6 @@ The Risk Scoring module takes the output from other STAT modules to calculate a 
 * Watchlist Module
 * User Entity Behavior Analytics Module
 * File Module
-* Microsoft Defender for Cloud Apps Module
 * Custom Content Scoring
 
 ##### Entra ID Risks Scoring
@@ -1035,7 +1036,7 @@ To add custom content to the scoring module you will need to retieve the necessa
 }
 ```
 
-### Run Playbook
+## Run Playbook
 
 The Run Playbook module can be used to invoke other Microsoft Sentinel Playbooks. In situations where you are analyzing an incident using STAT, under certain conditions you may want to initiate other playbooks instead of incorporating the logic of those playbooks into your main STAT triage playbooks.  This module allows you to reuse other playbooks as needed during an incident triage.
 
@@ -1064,7 +1065,7 @@ This module does not return a Body unless there is an error, but a status code i
 |500|An error caused the called playbook from starting.  This is usually due to the STAT managed identity not having Microsoft Sentinel Responder on the Sentinel resource group, the STAT managed identity not having Microsoft Sentinel Playbook Operator on the playbook you are trying to run or Microsoft Sentinel (Azure Security Insights) not having the Microsoft Sentinel Automation Contributor role on the resource group where the Playbook is located. This is needed to add a comment.|
 
 
-### Create Incident
+## Create Incident
 
 Allows for the creation of Sentinel incidents from a Sentinel alert where an incident does not already exist.  This is useful when triaging large volumes of low-quality alerts to determine which should be elevated to an incident.
 
