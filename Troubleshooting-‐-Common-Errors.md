@@ -51,6 +51,11 @@ Microsoft has announced the retirement of the investigation priority score which
 }
 ```
 
-Subsequent releases of STAT will address this failure, likely by retiring the module.  This work is being tracked under https://github.com/briandelmsft/STAT-Function/issues/106.
+Subsequent releases of STAT will address this failure, likely by retiring the module.  This work is being tracked under [![Issue 106 badge](https://img.shields.io/github/issues/detail/state/briandelmsft/STAT-Function/106
+)](https://github.com/briandelmsft/STAT-Function/issues/106) and will be included in the next build following the resolution of this issue.
 
 In the interim it is recommended to stop use of this module, including removing it from the risk scoring calculation.
+
+### Additional Troubleshoot - Debug Module
+
+Additional Troubleshooting information is available under the [Debug Module](https://github.com/briandelmsft/SentinelAutomationModules/wiki/Troubleshooting-%E2%80%90-Debug-Module)
