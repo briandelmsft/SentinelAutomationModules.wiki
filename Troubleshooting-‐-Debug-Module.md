@@ -34,7 +34,7 @@ To perform a token debug:
 {
     "Test": "token",
     "Params": {
-    "TokenType": "msgraph"
+        "TokenType": "msgraph"
     }
 }
 ```
@@ -105,4 +105,30 @@ With this output you should confirm the following:
 
 ### Perform a REST Call test
 
-Documentation coming soon.
+With the debug module enabled, rest calls can be tested directly, without the need to call other STAT capabilities.  This can help to understand if the underlying problem is with accessing the API, or something within STAT processing the returned data.
+
+In this example, we'll execute a query against a log analytics workspace using the debug module:
+
+To perform a log analytics query using the debug module:
+
+1. Go to your STAT Function app and on the Overview click on `debug`
+2. Click Test/Run
+3. Set the HTTP Method to `POST` and Key to `_master (Host key)`
+4. Supply the following body changing the &lt;workspaceid&gt; and query as needed
+
+```json
+{
+    "Test": "rest",
+    "Params": {
+        "TokenType": "la",
+        "Method": "post",
+        "Path": "/v1/workspaces/<workspaceid>/query",
+        "Body": {
+            "query": "SigninLogs | take 10 | project TimeGenerated, UserPrincipalName",
+            "timespan": "P1D"
+        }
+    }
+}
+```
+
+The raw JSON returned from the call will be found in JSONContent and the return status code in StatusCode
