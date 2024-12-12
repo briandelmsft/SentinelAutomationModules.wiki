@@ -19,7 +19,7 @@ Automation Modules make it easier to perform routine triage tasks by using a pre
 * [Run Playbook](#Run-Playbook)
 * [Create Incident](#Create-Incident)
 
-### Base Module
+## Base Module
 
 The Base module processes incident or alert data and prepares it for consumption by other modules.  This includes enriching entity data with Entra ID lookups and IP data with Geo location information. The base module must be called before any other modules in this solution as it performs important data enrichment and normalization activities that the other modules will use.
 
