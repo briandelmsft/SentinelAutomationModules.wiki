@@ -7,6 +7,12 @@ In most cases, only a single step is required to update to a new version of STAT
 
 This table indicates at which versions specific upgrade steps are required. If you are upgrading multiple versions, ensure you look at all intermediate versions to see if additional steps are required.  For example, upgrading from v2.0.1 to v2.0.14 only requires the function app to be upgraded.  However, upgrading from v1.5.0 to v2.0.14 requires both the function app upgrade and permissions to be added.
 
+[
+![GitHub Release](https://img.shields.io/github/v/release/briandelmsft/STAT-Function?label=latest%20release)
+![GitHub Release](https://img.shields.io/github/v/release/briandelmsft/STAT-Function?include_prereleases&label=latest%20release%20(including%20previews))
+](https://github.com/briandelmsft/STAT-Function/releases)
+
+
 |Upgrading to Release|Upgrade Function App|Upgrade Connector|Add Permissions|
 |---|:--:|:---:|:---:|
 |v1.5.0|✅️|✅️|✅️|
