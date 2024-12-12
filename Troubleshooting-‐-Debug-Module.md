@@ -97,8 +97,8 @@ Once completed, the token information returned should include:
 
 With this output you should confirm the following:
 
-* Is the App Display Name / App Id the identity you are expecting STAT to be operating under?
-* Is the API endpoint correct for the API you are obtaining a token for? (Commercial, GCC, etc)
+* Is the App Display Name / App Id the identity you are expecting STAT to be operating under and the one you ran the GrantPermissions.ps1 script against?
+* Is the API endpoint correct for the API you are obtaining a token for (Commercial, GCC, etc)?
 * Is the tenant id in the Issuer field correct for the tenant you are expecting to get a token for?
 * Is the Python version in the 3.10 or 3.11 series?
 * Are the app roles in the token consistent with the permissions set by the GrantPermissions.ps1 script?
