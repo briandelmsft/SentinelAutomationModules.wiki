@@ -29,7 +29,7 @@ See [authentication](Authentication) for more information on configuring these a
 
 For MSSPs or other Multi Tenant environments, you will need to deploy STAT using a Multi Tenant Service Principal Identity if you wish to centrally run your automation.  For Single Tenant use, we recommend using a System Assigned Managed Identity, but any other supported identity type will work in a single tenant deployment.
 
-### Deployment Template
+## Deployment Template
 
 [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://aka.ms/mstatdeploy)
 
