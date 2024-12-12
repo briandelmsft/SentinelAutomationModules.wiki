@@ -8,7 +8,7 @@ Automation Modules make it easier to perform routine triage tasks by using a pre
 * [Entra ID Risks](#Entra-ID-Risks)
 * [File Insights](#File-Insights)
 * [Kusto Query Language (KQL)](#Kusto-Query-Language-KQL)
-* [Microsoft Defender for Cloud Apps (MCAS)](#Microsoft-Defender-for-Cloud-Apps-MCAS)
+* [Microsoft Defender for Cloud Apps / MCAS (Deprecated)](#Microsoft-Defender-for-Cloud-Apps-MCAS)
 * [Microsoft Defender for Endpoint](#Microsoft-Defender-for-Endpoint)
 * [Out of Office](#Out-of-Office)
 * [Microsoft Sentinel Related Alerts](#Microsoft-Sentinel-Related-Alerts)
