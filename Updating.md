@@ -48,7 +48,7 @@ This table indicates at which versions specific upgrade steps are required. If y
 To upgrade the connector, you need to first collection information about your existing STATv2 Deployment.
 
 1. In the Azure Portal navigate to `Logic Apps Custom Connector` and locate the connector for STATv2
-2. Make note of the Resource Group the STATv2 connector is in
+2. Make note of the Azure region and Resource Group the STATv2 connector is deployed to
 3. On the Overview page click on `JSON View`
 4. Make note of the `name` and `displayName` values
 5. In the Azure Portal navigate to `Function App` and locate the STATv2 function app
@@ -72,7 +72,7 @@ To upgrade the connector, you need to first collection information about your ex
 
 ### Deploy Connector Upgrade
 
-When deploying the updated connector, select the same resource group where the existing connector is located to update it.  Selecting a different resource group will result in a second connector being deployed.
+When deploying the updated connector, select the same region and resource group where the existing connector is located to update it.  Selecting a different region or resource group will result in a second connector being deployed.
 
 [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fbriandelmsft%2FSentinelAutomationModules%2Fmain%2FConnector%2Fconnector.json)
 
