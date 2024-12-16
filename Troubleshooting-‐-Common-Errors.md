@@ -52,7 +52,7 @@ Microsoft has announced the retirement of the investigation priority score which
 ```
 
 Subsequent releases of STAT will address this failure, likely by retiring the module.  This work is being tracked under [![Issue 106 badge](https://img.shields.io/github/issues/detail/state/briandelmsft/STAT-Function/106
-)](https://github.com/briandelmsft/STAT-Function/issues/106) and will be included in builds 2.0.17 and later when available.
+)](https://github.com/briandelmsft/STAT-Function/issues/106) and will be included in builds 2.0.17 (![GitHub Release](https://img.shields.io/github/v/release/briandelmsft/STAT-Function?label=latest%20release)) and later when available. 
 
 In the interim it is recommended to stop use of this module, including removing it from the risk scoring calculation.
 
