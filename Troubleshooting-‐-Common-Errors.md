@@ -56,6 +56,15 @@ Subsequent releases of STAT will address this failure, likely by retiring the mo
 
 In the interim it is recommended to stop use of this module, including removing it from the risk scoring calculation.
 
+### DeviceCodeCredential authentication failed: AADSTS530003
+
+While running the GrantPermissions.ps1 from Cloud Shell, or another device, you may get an error `DeviceCodeCredential authentication failed: AADSTS530003: Your device is required to be managed to access this resource.`  This error indicates that conditional access policies are blocking the authentication due to the device not being hybrid joined or compliant.  This will always happen with cloud shell, but may happen with other unmanaged devices.
+
+To work around this you must either:
+
+- Run the script from a device that is compliant with your conditional access policies OR
+- Create a temporary exception on the blocking conditional access policy to allow the script to run as the user account you are using
+
 ### Additional Troubleshoot - Debug Module
 
 Additional Troubleshooting information is available under the [Debug Module](https://github.com/briandelmsft/SentinelAutomationModules/wiki/Troubleshooting-%E2%80%90-Debug-Module)
