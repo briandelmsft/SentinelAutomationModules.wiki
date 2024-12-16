@@ -342,8 +342,8 @@ SecurityIncident
 
 > [!WARNING]
 > The Investigation Priority score used by this module is being retired by Microsoft, as announced in Message Center MC889532.  The use of this module will likely begin to fail in most environments in November 2024.
-> Subsequent releases of STAT will address this failure, likely by retiring the module.  This work is being tracked under [![Issue 106 badge](https://img.shields.io/github/issues/detail/state/briandelmsft/STAT-Function/106
-)](https://github.com/briandelmsft/STAT-Function/issues/106) and will be included in the next build following the resolution of this issue.
+> STAT releases 2.0.17 and greater (![GitHub Release](https://img.shields.io/github/v/release/briandelmsft/STAT-Function?label=latest%20release)) will deprecate this module.  This work is being tracked under [![Issue 106 badge](https://img.shields.io/github/issues/detail/state/briandelmsft/STAT-Function/106
+)](https://github.com/briandelmsft/STAT-Function/issues/106).
 
 The Microsoft Defender for Cloud Apps (formally known as Microsoft Cloud App Security) module will get the [investigation score](https://docs.microsoft.com/en-us/cloud-app-security/tutorial-ueba#understand-the-investigation-priority-score) of the account entities of the incident along with the history of that score and trending information. 
 
