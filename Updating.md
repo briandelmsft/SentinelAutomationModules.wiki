@@ -61,7 +61,7 @@ To upgrade the connector, you need to first collection information about your ex
 |Custom Connector Display Name|`displayName` from Step 3|STAT v2|
 |STAT Function Site Name|`hostNames` from Step 6|stat-&lt;randomvalue&gt;.azurewebsites.net|
 |STAT Function Name|`name` from Step 6|stat-&lt;randomvalue&gt;|
-|STAT Function Resource Id|`id` from Step 6|/subscriptions/&lt;subId&gt;/resourceGro...;
+|STAT Function Resource Id|`id` from Step 6|/subscriptions/&lt;subId&gt;/resourceGro...|
 |Deploy Basic Sample|false|false|
 |Basic Sample Template|none|none|
 |Basic Sample Playbook Name|none|none|
