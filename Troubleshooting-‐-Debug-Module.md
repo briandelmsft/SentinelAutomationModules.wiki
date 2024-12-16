@@ -114,7 +114,7 @@ To perform a log analytics query using the debug module:
 1. Go to your STAT Function app and on the Overview click on `debug`
 2. Click Test/Run
 3. Set the HTTP Method to `POST` and Key to `_master (Host key)`
-4. Supply the following body changing the &lt;workspaceid&gt; and query as needed
+4. Supply the following body changing the &lt;workspaceid&gt; and &lt;query&gt; as needed
 
 ```json
 {
@@ -132,3 +132,27 @@ To perform a log analytics query using the debug module:
 ```
 
 The raw JSON returned from the call will be found in JSONContent and the return status code in StatusCode
+
+### Perform a RBAC Check against Sentinel
+
+In STAT v2.0.21 and later, with the debug module enabled, you can check STAT's access to Sentinel in the context of the configured identity.
+
+To perform a the RBAC check using debug module:
+
+1. Go to your STAT Function app and on the Overview click on `debug`
+2. Click Test/Run
+3. Set the HTTP Method to `POST` and Key to `_master (Host key)`
+4. Supply the following body changing the &lt;SentinelSubscriptionId&gt; and &lt;SentinelRGName&gt;
+
+```json
+{
+  "Test": "rbac",
+  "Params": {
+    "TokenType": "arm",
+    "SubscriptionId": "<SentinelSubscriptionId>",
+    "RGName": "<SentinelRGName>"
+  }
+}
+```
+
+Once completed review the RBACAssignedRoles to ensure it contains at least one of the following: Microsoft Sentinel Responder, Microsoft Sentinel Contributor, Contributor or Owner.  If you do not see RBACAssignedRoles in the return, review the SourceError.  If the SourceError is 403 / Forbidden, the STAT identity currently doesn't have access to the Sentinel RG.  This could be because of an incorrect/incomplete delegation, or a cached token.
