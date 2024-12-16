@@ -24,7 +24,9 @@ This table indicates at which versions specific upgrade steps are required. If y
 |v2.0.16|✅️|❌|❌|
 
 > ✅️ This step must be performed to upgrade to this version  
+☑️ This step is optional and only needed for new functionality  
 ❌ This step is not required to upgrade to this version
+
 
 ## Upgrading the function app
 
@@ -40,7 +42,37 @@ This table indicates at which versions specific upgrade steps are required. If y
 
 ## Upgrading the connector
 
-At this time, no version upgrades require a connector upgrade.  These upgrade steps will be documented at a future time when required.
+> [!NOTE]
+> At this time, no releases require a connector upgrade.
+
+To upgrade the connector, you need to first collection information about your existing STATv2 Deployment.
+
+1. In the Azure Portal navigate to `Logic Apps Custom Connector` and locate the connector for STATv2
+2. On the Overview page click on `JSON View`
+3. Make note of the `name` and `displayName` values
+4. In the Azure Portal navigate to `Function App` and locate the STATv2 function app
+5. On the Overview page click on `JSON View`
+6. Make note of the `name`, `id` and `hostNames`
+7. Deploy the template below supplying the following information:
+
+|Field|Value|Sample|
+|---|---|---|
+|Custom Connector Name|`name` from Step 3|SentinelTriageAssistantv2|
+|Custom Connector Display Name|`displayName` from Step 3|STAT v2|
+|STAT Function Site Name|`hostNames` from Step 6|stat-&lt;randomvalue&gt;.azurewebsites.net|
+|STAT Function Name|`name` from Step 6|stat-&lt;randomvalue&gt;|
+|STAT Function Resource Id|`id` from Step 6|/subscriptions/&lt;subId&gt;/resourceGroups/&lt;RGName&gt;/providers/Microsoft.Web/sites/&lt;statrandomvalue&gt;
+|Deploy Basic Sample|false|false|
+|Basic Sample Template|none|none|
+|Basic Sample Playbook Name|none|none|
+
+> [!NOTE]
+> `Basic Sample Template` and `Basic Sample Playbook Name` are required fields, you will need to supply a value such as `none`.  These fields are ignored when the Sample is not being deployed. Additionally, there is no need to redeploy the sample during a connector upgrade.
+
+### Deploy Connector Upgrade
+
+[![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fbriandelmsft%2FSentinelAutomationModules%2Fmain%2FConnector%2Fconnector.json)
+
 
 ## Adding Permissions
 
