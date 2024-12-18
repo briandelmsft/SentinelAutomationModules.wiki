@@ -13,7 +13,7 @@ This table indicates at which versions specific upgrade steps are required. If y
 ](https://github.com/briandelmsft/STAT-Function/releases)
 
 
-|Upgrading to Release|Upgrade Function App|Upgrade Connector|Add Permissions|
+|Upgrading to Release|[Upgrade Function App](#upgrading-the-function-app)|[Upgrade Connector](#Upgrading-the-connector)|[Add Permissions](#adding-permissions)|
 |---|:--:|:---:|:---:|
 |v1.5.0|✅️|✅️|✅️|
 |v2.0.0|✅️|❌|✅️|
