@@ -24,3 +24,19 @@ The Playbook starts on a Sentinel Incident creation rule trigger and then starts
 The sample playbook only makes use of a few of the STAT modules available to you.  To add additional STAT modules to this, or other playbooks you can add additional actions.  When adding a new action, select the Custom tab.  Typically, you will see the Sentinel Triage AssistanT right away, but if you have other custom connectors and you cannot locate it, search for Sentinel Triage or STAT to narrow your results.
 
 ![STAT Connector View](https://raw.githubusercontent.com/briandelmsft/SentinelAutomationModules/refs/heads/main/Docs/images/statconnector.jpg)
+
+## Risk Scoring Example
+
+For this example let's assume you want to make a decision based on the related alerts to an incident.  While the Related Alerts module will return information about the amount of alerts, the severity of the alerts and other properties influence the risk of the incident.  Without a risk score, it is difficult to analyze these properties in automation.  For example, if there are multiple related high risk alerts you may wish to handle that differently than if there are multiple low or information risk alerts.  
+
+Passing the Related Alerts *Body* through the risk scoring module will return a simple cumulative score based on the number of alerts and severity of each alert. So instead of applying multiple conditions based on the number of alerts and severity of alerts, you can evaluate a simple condition such as TotalScore > 20.
+
+> Note: While this is useful for a module like Related alerts on its own, the Risk Scoring module provides even greater value as it can combine the risk scores from other modules such as Threat Intel, Watchlist and KQL into a single score that can be easily evaluated.
+
+Without the Risk Scoring Module a triage Logic app would look something like this:
+
+![STAT Information Flow without Scoring](https://raw.githubusercontent.com/briandelmsft/SentinelAutomationModules/refs/heads/main/Docs/images/relatedalerts.jpg)
+
+With risk scoring added:
+
+![STAT Information Flow with Scoring](https://raw.githubusercontent.com/briandelmsft/SentinelAutomationModules/refs/heads/main/Docs/images/riskscoring.jpg)
