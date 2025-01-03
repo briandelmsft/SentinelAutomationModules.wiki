@@ -41,11 +41,9 @@ With risk scoring added:
 
 ![STAT Information Flow with Scoring](https://raw.githubusercontent.com/briandelmsft/SentinelAutomationModules/refs/heads/main/Docs/images/riskscoring.jpg)
 
-# Triggering a Remediation Playbook on STAT Output
+## Triggering a Remediation Playbook on STAT Output
 
 Once you have used STAT to triage your incident and make a decision on the remediation actions you want to take, you may notice that STAT does not include any remediation actions. This is because many common remediation action Playbooks have already been built in the [Sentinel Github repo](https://github.com/Azure/Azure-Sentinel/tree/master/Playbooks).  Since STAT is encouraging reusable automation, it didn't make sense at this time to incorporate remediation directly into STAT.  However, that doesn't mean they can't work together.
-
-## Triggering a Remediation Playbook on STAT Output
 
 Let's say you want to use the [Confirm-AADRiskyUser](https://github.com/Azure/Azure-Sentinel/tree/master/Playbooks/Confirm-AADRiskyUser) playbook on an incident that STAT has triaged as a high risk.  How can I run this playbook?
 
