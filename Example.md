@@ -15,12 +15,12 @@ The Playbook starts on a Sentinel Incident creation rule trigger and then starts
     * If it is, the Incident severity is raised and a tag is added with the Triage result
     * If not, the Incident severity is lowered and a tag is added with the Triage result
 
-## Sample Screenshot
+### Sample Screenshot
 
 ![Screenshot of Logic Apps designer](https://raw.githubusercontent.com/briandelmsft/SentinelAutomationModules/refs/heads/main/Docs/images/sampletriage.png)
 
-## Adding Additional STAT Modules
+### Adding Additional STAT Modules
 
-The sample playbook only makes use of a few of the STAT modules available to you.  To add additional STAT modules to this, or other playbooks you can add additional actions.  When adding a new action, select the Custom tab.  Typically you will see the Sentinel Triage AssistanT right away, but if you have other custom connectors and you cannot locate it, search for Sentinel Triage or STAT to narrow your results.
+The sample playbook only makes use of a few of the STAT modules available to you.  To add additional STAT modules to this, or other playbooks you can add additional actions.  When adding a new action, select the Custom tab.  Typically, you will see the Sentinel Triage AssistanT right away, but if you have other custom connectors and you cannot locate it, search for Sentinel Triage or STAT to narrow your results.
 
 ![STAT Connector View](https://raw.githubusercontent.com/briandelmsft/SentinelAutomationModules/refs/heads/main/Docs/images/statconnector.jpg)
