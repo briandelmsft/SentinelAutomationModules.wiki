@@ -22,7 +22,7 @@ This table indicates at which versions specific upgrade steps are required. If y
 |v2.0.8|✅️|❌|❌|
 |v2.0.14|✅️|❌|❌|
 |v2.0.16|✅️|❌|❌|
-|v2.0.21|✅️|❌|☑️|
+|v2.0.21|✅️|☑️|❌|
 
 > ✅️ This step must be performed to upgrade to this version  
 ☑️ This step is optional and only needed for new functionality  
