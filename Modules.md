@@ -918,6 +918,7 @@ The Risk Scoring module takes the output from other STAT modules to calculate a 
 * Watchlist Module
 * User Entity Behavior Analytics Module
 * File Module
+* Exchange Module
 * Custom Content Scoring
 
 ##### Entra ID Risks Scoring
@@ -987,9 +988,16 @@ Scoring for the UEBA module consists of 3 parts:
 
 When scoring the File Module the calculated score is based on (HashesLinkedToThreatCount * 10 * ScoreMultiplier) + (HashesInvalidSignatureCount * 5 * ScoreMultiplier).  The ScorePerItem setting has no impact on the scoring of this module.
 
-##### MDCA Module Scoring
 
-When scoring the MDCA module, if ScorePerItem=True the score is calculated based on (AboveThresholdCount * 10 * ScoreMultiplier).  If ScorePerItem=False, the score is calculated if the AboveThresholdCount > 0 as (10 * ScoreMultiplier).
+##### Exchange Module Scoring
+
+When scoring the Exchange Module the following items are considered:
+
+* Rules that delete or move messages = 2
+* Rules that forward messages = 25
+* New mailbox delegations = 25
+* Recent rule manipulations = 10
+* Entra ID Privileged User with mailbox = 25
 
 ##### Custom Content Scoring
 
