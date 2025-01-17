@@ -108,4 +108,19 @@ To restrict the STAT Function to only accept calls from the Logic apps custom co
 
 7. Click **Add rule**
 
-> Note: To maintain these IP restrictions, these steps will need to be repeated when updating the STAT solution.
+> Note: To maintain these IP restrictions, these steps will need to be repeated if you reinstall the STAT solution
+
+### Custom Date/Time formatting
+
+By default STAT will add comments to incidents with enrichments, these comments often include datetime information and by default are formatted in ISO8601 using UTC time.  If you have a preferred datetime format, you can set environment variables in STAT to display data in your preferred format.  STAT will only format datetime data with the following column labels: 'TimeGenerated', 'Timestamp', 'StartTime', 'EndTime', 'activityDateTime', 'FirstSeen', 'LastSeen'.  If you output other column labels with the KQL module, they will need to be formatted using the KQL query itself.
+
+#### Custom Format
+
+In the STAT function app -> Settings -> Environment variables add a variable called `DATE_FORMAT` and set the variable to your desired format using [Python strftime format](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes)
+
+For example to output the format `2025-01-17 22:16:30 UTC` use the string `%Y-%m-%d %H:%M:%S %Z`
+
+#### Custom Time Zone
+
+In the STAT function app -> Settings -> Environment variables add a variable called `TIME_ZONE` and set it to a valid [Python timezone](https://gist.github.com/briandelmsft/5b08ebb66a80560bedbb51397f29f33c) such as `US/Eastern`
+
