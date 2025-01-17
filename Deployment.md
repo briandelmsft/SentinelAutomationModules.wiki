@@ -110,7 +110,7 @@ To restrict the STAT Function to only accept calls from the Logic apps custom co
 
 > Note: To maintain these IP restrictions, these steps will need to be repeated if you reinstall the STAT solution
 
-### Custom Date/Time formatting
+### Custom Date/Time formatting (optional)
 
 By default STAT will add comments to incidents with enrichments, these comments often include datetime information and by default are formatted in ISO8601 using UTC time.  If you have a preferred datetime format, you can set environment variables in STAT to display data in your preferred format.
 
