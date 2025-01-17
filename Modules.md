@@ -10,7 +10,8 @@ Automation Modules make it easier to perform routine triage tasks by using a pre
 * [Kusto Query Language (KQL)](#Kusto-Query-Language-KQL)
 * [Microsoft Defender for Cloud Apps / MCAS (Deprecated)](#Microsoft-Defender-for-Cloud-Apps-MCAS)
 * [Microsoft Defender for Endpoint](#Microsoft-Defender-for-Endpoint)
-* [Out of Office](#Out-of-Office)
+* [Out of Office - Replaced by Exchange in v2.1.0](#Out-of-Office)
+* [Exchange](#Exchange)
 * [Microsoft Sentinel Related Alerts](#Microsoft-Sentinel-Related-Alerts)
 * [Microsoft Sentinel Threat Intelligence](#Microsoft-Sentinel-Threat-Intelligence)
 * [Microsoft Sentinel User Entity Behavior Analytics](#Microsoft-Sentinel-User-Entity-Behavior-Analytics)
@@ -498,7 +499,7 @@ The Microsoft Defender for Endpoint module will return the risk score and exposu
 }
 ```
 
-## Out of Office
+## Out of Office (Replaced by Exchange in v2.1.0)
 
 The Out of Office module (also known as Office 365 Out of Office module) takes user entity data and determines if the user has an Out of Office message set on their Microsoft 365 mailbox.
 
@@ -543,6 +544,40 @@ The Out of Office module (also known as Office 365 Out of Office module) takes u
 }
 ```
 
+## Exchange
+
+The Exchange module takes user entity data and retrieves various mailbox properties and audit events such as mailbox rules, the addition of rules, delegations or forwarding configuration and out of office settings.
+
+#### Supported Entity Types
+* Account
+
+#### Module Parameters
+
+|Parameter|Expected Values|Description|
+|---|---|---|
+|BaseModuleBody|Body (dynamic content)|The Body should be selected from the Dynamic content of the Base-Module response|
+|AddIncidentComments|True/False (Default:True)|When set to true, the results of the query will be added to the Sentinel Incident Comments|
+|LookbackInDays|int (Default: 30)|Duration to look back in audit log in days|
+|CheckAuditLog|bool (Default: True|Determines if audit log check will be performed|
+|CheckOutOfOffice|bool (Default: True|Determines if out of office check will be performed|
+|CheckRules|bool (Default: True)|Determines if Inbox rule check will be performed|
+
+#### Return Properties
+
+|Property|Description|
+|---|---|
+|AllUsersInOffice|true/false if all checked users have Automatic Replies disabled|
+|AllUsersOutOfOffice|true/false if all checked users have Automatic Replies enabled|
+|Rules|Array of inbox rules found|
+|AuditEvents|Array of audit events found in lookback period, including rule changes, delegations and forwarding config|
+|OOF|Array of Out of Office details|
+|UsersInOffice|Integer representing number of users with Automatic Replies disabled|
+|UsersOutOfOffice|Integer representing number of users with Automatic Replies enabled|
+|UsersUnknown|Integer representing number of users with an unknown Automatic Replies status, this could be due to the user not having a mailbox in Microsoft 365 or other issues|
+|RulesDelete|Count of mailbox rules that delete mail content|
+|RulesMove|Count of mailbox rules that move mail content|
+|RulesForward|Count of forwarding configuration|
+|DelegationsFound|Count of delegation audits found|
 
 ## Microsoft Sentinel Related Alerts
 
