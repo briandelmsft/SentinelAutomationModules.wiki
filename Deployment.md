@@ -76,6 +76,7 @@ STAT Uses the following permissions
 |Directory.Read.All|Microsoft Graph API|Read Entra ID data in the Microsoft Graph to resolve/enrich entities|
 |AuditLog.Read.All|Mirosoft Graph API|Read authentication methods and SSPR reports for users|
 |MailboxSettings.Read|Mirosoft Graph API|Read users Out of Office settings|
+|Mail.ReadBasic.All|Microsoft Graph API|Read basic mail properties (not body), used by Exchange Module|
 |RoleManagement.Read.Directory|Microsoft Graph API|Read privileged role information to enrich user data|
 |IdentityRiskyUser.Read.All|Microsoft Graph API|Read user risk information from Entra ID Identity Protection|
 |AdvancedQuery.Read.All|Microsoft Defender for Endpoint API|Query MDE data|
