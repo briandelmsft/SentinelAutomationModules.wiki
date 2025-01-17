@@ -112,7 +112,9 @@ To restrict the STAT Function to only accept calls from the Logic apps custom co
 
 ### Custom Date/Time formatting
 
-By default STAT will add comments to incidents with enrichments, these comments often include datetime information and by default are formatted in ISO8601 using UTC time.  If you have a preferred datetime format, you can set environment variables in STAT to display data in your preferred format.  STAT will only format datetime data with the following column labels: 'TimeGenerated', 'Timestamp', 'StartTime', 'EndTime', 'activityDateTime', 'FirstSeen', 'LastSeen'.  If you output other column labels with the KQL module, they will need to be formatted using the KQL query itself.
+By default STAT will add comments to incidents with enrichments, these comments often include datetime information and by default are formatted in ISO8601 using UTC time.  If you have a preferred datetime format, you can set environment variables in STAT to display data in your preferred format.
+
+STAT will only format datetime data with the following column labels: 'TimeGenerated', 'Timestamp', 'StartTime', 'EndTime', 'activityDateTime', 'FirstSeen', 'LastSeen'.  If you output other column labels with the KQL module, they will need to be formatted using the KQL query itself or renamed to one of the above column labels.
 
 #### Custom Format
 
