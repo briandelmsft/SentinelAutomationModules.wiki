@@ -40,9 +40,9 @@ You can copy the value of the key directly into your clipboard and then paste it
 ### Does STAT work in GCC, GCC-H or DoD environments?
 
 > [!IMPORTANT]
-> STAT has only been tested and verified to work in Commercial and GCC environments
+> STAT has only been tested and verified to work in Commercial and GCC environment.  GCC-H and DoD have not been tested.
 
-To use STAT in another cloud verify you are using the correct endpoints in the environment variables of the STAT function app.
+When using STAT in another cloud verify you are using the correct endpoints in the environment variables of the STAT function app.  At this time STAT will not deploy in DoD due to the lack of availability of the Azure functions consumption plan for Linux.
 
 #### Commercial
 | Environment Variable | Value |
