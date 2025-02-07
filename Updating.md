@@ -44,9 +44,6 @@ This table indicates at which versions specific upgrade steps are required. If y
 
 ## Upgrading the connector
 
-> [!NOTE]
-> At this time, no releases require a connector upgrade.
-
 To upgrade the connector, you need to first collection information about your existing STATv2 Deployment.
 
 1. In the Azure Portal navigate to `Logic Apps Custom Connector` and locate the connector for STATv2
