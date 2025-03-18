@@ -49,7 +49,7 @@ To upgrade the connector, you need to first collection information about your ex
 1. In the Azure Portal navigate to `Logic Apps Custom Connector` and locate the connector for STATv2
 2. Make note of the Azure region and Resource Group the STATv2 connector is deployed to
 3. On the Overview page click on `JSON View`
-4. Make note of the `name` and `displayName` values
+4. Make note of the `name` and `displayName` values for the connector (ignore the displayName under connectionParameters)
 5. In the Azure Portal navigate to `Function App` and locate the STATv2 function app
 6. On the Overview page click on `JSON View`
 7. Make note of the `name`, `id` and `hostNames`
