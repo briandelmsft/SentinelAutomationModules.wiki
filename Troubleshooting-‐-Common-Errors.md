@@ -65,6 +65,16 @@ To work around this you must either:
 - Run the script from a device that is compliant with your conditional access policies OR
 - Create a temporary exception on the blocking conditional access policy to allow the script to run as the user account you are using
 
+### Azure template deployment fails with *The custom API swagger is not valid*
+
+As of 4/23/2025 we are seeing some failures to deploy STAT in certain data center regions with the error:
+
+```
+The custom API swagger is not valid: 'Error reading string. Unexpected token: StartObject. Path 'paths['/api/modules/base'].post.parameters[0].schema.default'.'
+```
+
+This error appears to be related to the datacenter region you deploy to as not all regions are impacted.  No changes were made to the deployment template so we suspect this is an Azure issue.  Up to date information about this issue can be found [here](https://github.com/briandelmsft/SentinelAutomationModules/discussions/494)
+
 ### Additional Troubleshoot - Debug Module
 
 Additional Troubleshooting information is available under the [Debug Module](https://github.com/briandelmsft/SentinelAutomationModules/wiki/Troubleshooting-%E2%80%90-Debug-Module)
