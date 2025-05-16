@@ -24,6 +24,7 @@ This table indicates at which versions specific upgrade steps are required. If y
 |v2.0.16|✅️|❌|❌|
 |v2.0.21|✅️|☑️|❌|
 |v2.1.0|✅️|☑️|☑️|
+|v2.2.0|✅️|☑️|❌|
 
 > ✅️ This step must be performed to upgrade to this version  
 ☑️ This step is optional and only needed for new functionality  
@@ -35,7 +36,7 @@ This table indicates at which versions specific upgrade steps are required. If y
 1. Navigate to the function app within the Azure Portal
 2. Select Settings -> Environment variables
 3. Click on `WEBSITE_RUN_FROM_PACKAGE`
-4. Change the value to the new build, presently this is `https://github.com/briandelmsft/STAT-Function/releases/download/v2.1.0/stat.zip`
+4. Change the value to the new build, presently this is `https://github.com/briandelmsft/STAT-Function/releases/download/v2.2.0/stat.zip`
 5. Click Apply
 6. Click Apply
 7. Click Confirm
