@@ -19,6 +19,8 @@ Automation Modules make it easier to perform routine triage tasks by using a pre
 * [Risk Scoring](#Risk-Scoring)
 * [Run Playbook](#Run-Playbook)
 * [Create Incident](#Create-Incident)
+* [Device Exposure Module](#Device-Exposure-Module)
+* [User Exposure Module](#User-Exposure-Module)
 
 ## Base Module
 
@@ -1134,6 +1136,40 @@ Allows for the creation of Sentinel incidents from a Sentinel alert where an inc
  "IncidentARMId": "/..."
 }
 ```
+
+## Device Exposure Module
+
+The Device exposure modules looks at host entities and attempts to locate them in the Microsoft Defender XDR exposure graph.  It will return insights about the device, such as the critical asset rules the device matches, and it will pivot to user accounts based on any NTLM hashes or PRTs that are cached on the device and bring back user asset information as well.
+
+#### Supported Entity Types
+* Host
+
+#### Input Parameters
+
+|Parameter|Expected Values|Description|
+|---|---|---|
+|BaseModuleBody|Object|Output from the Base Module|
+|AddIncidentComments|True/False (Default:True)|Add comment to Sentinel incident with device exposure information|
+|AddIncidentTask|True/False (Default:True)|Add task to Sentinel incident to review device exposure information|
+|IncidentTaskInstructions|String|Add custom instructions for completing the task|
+|AddIncidentTags|True/False (Default:True)|Add tags to the incident with any critical asset rules that match the incident's host entities|
+
+## User Exposure Module
+
+The User exposure modules looks at account entities and attempts to locate them in the Microsoft Defender XDR exposure graph.  It will return insights about the user, such as the critical asset rules the user matches, and it will pivot to devices based on the devices that the user has elevated access to such as local admin access to return those insights.
+
+#### Supported Entity Types
+* Account
+
+#### Input Parameters
+
+|Parameter|Expected Values|Description|
+|---|---|---|
+|BaseModuleBody|Object|Output from the Base Module|
+|AddIncidentComments|True/False (Default:True)|Add comment to Sentinel incident with device exposure information|
+|AddIncidentTask|True/False (Default:True)|Add task to Sentinel incident to review device exposure information|
+|IncidentTaskInstructions|String|Add custom instructions for completing the task|
+|AddIncidentTags|True/False (Default:True)|Add tags to the incident with any critical asset rules that match the incident's host entities|
 
 # Incident Tasks
 
