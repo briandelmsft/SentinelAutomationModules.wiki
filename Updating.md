@@ -13,7 +13,7 @@ This table indicates at which versions specific upgrade steps are required. If y
 ](https://github.com/briandelmsft/STAT-Function/releases)
 
 
-|Upgrading to Release|[Upgrade Function App](#upgrading-the-function-app)|[Upgrade Connector](#Upgrading-the-connector)|[Add Permissions](#adding-permissions)|Python Version|
+|Upgrading to Release|[Upgrade Function App](#upgrading-the-function-app)|[Upgrade Connector](#Upgrading-the-connector)|[Add Permissions](#adding-permissions)|[Python Version](#upgrade-python)|
 |---|:--:|:---:|:---:|---:|
 |v1.5.0|✅️|✅️|✅️|3.10|
 |v2.0.0|✅️|❌|✅️|3.10|
@@ -80,6 +80,10 @@ When deploying the updated connector, select the same region and resource group 
 ## Adding Permissions
 
 Follow the Grant Permissions steps in the [deployment documentation](Deployment#grant-permissions) to update the permissions.
+
+## Upgrade Python
+
+Coming soon.
 
 ## Release notes
 
