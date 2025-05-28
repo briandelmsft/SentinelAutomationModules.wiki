@@ -13,18 +13,18 @@ This table indicates at which versions specific upgrade steps are required. If y
 ](https://github.com/briandelmsft/STAT-Function/releases)
 
 
-|Upgrading to Release|[Upgrade Function App](#upgrading-the-function-app)|[Upgrade Connector](#Upgrading-the-connector)|[Add Permissions](#adding-permissions)|
-|---|:--:|:---:|:---:|
-|v1.5.0|✅️|✅️|✅️|
-|v2.0.0|✅️|❌|✅️|
-|v2.0.1|✅️|❌|❌|
-|v2.0.2|✅️|❌|❌|
-|v2.0.8|✅️|❌|❌|
-|v2.0.14|✅️|❌|❌|
-|v2.0.16|✅️|❌|❌|
-|v2.0.21|✅️|☑️|❌|
-|v2.1.0|✅️|☑️|☑️|
-|v2.2.0|✅️|☑️|❌|
+|Upgrading to Release|[Upgrade Function App](#upgrading-the-function-app)|[Upgrade Connector](#Upgrading-the-connector)|[Add Permissions](#adding-permissions)|Python Version|
+|---|:--:|:---:|:---:|---:|
+|v1.5.0|✅️|✅️|✅️|3.10|
+|v2.0.0|✅️|❌|✅️|3.10|
+|v2.0.1|✅️|❌|❌|3.10|
+|v2.0.2|✅️|❌|❌|3.10|
+|v2.0.8|✅️|❌|❌|3.10|
+|v2.0.14|✅️|❌|❌|3.10|
+|v2.0.16|✅️|❌|❌|3.10|
+|v2.0.21|✅️|☑️|❌|3.10|
+|v2.1.0|✅️|☑️|☑️|3.10|
+|v2.2.0|✅️|☑️|❌|3.10|
 
 > ✅️ This step must be performed to upgrade to this version  
 ☑️ This step is optional and only needed for new functionality  
