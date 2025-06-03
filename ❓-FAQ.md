@@ -70,7 +70,7 @@ When using STAT in another cloud verify you are using the correct endpoints in t
 |LOGANALYTICS_ENDPOINT|api.loganalytics.us|
 |MDE_ENDPOINT|api-gov.securitycenter.microsoft.us|
 |M365_ENDPOINT|api-gov.security.microsoft.us|
-|AZURE_AUTHORITY_HOST|login.microsoftonline.us|
+|AZURE_AUTHORITY_HOST|https://login.microsoftonline.us|
 
 #### DoD
 | Environment Variable | Value |
@@ -80,4 +80,4 @@ When using STAT in another cloud verify you are using the correct endpoints in t
 |LOGANALYTICS_ENDPOINT|api.loganalytics.us|
 |MDE_ENDPOINT|api-gov.securitycenter.microsoft.us|
 |M365_ENDPOINT|api-gov.security.microsoft.us|
-|AZURE_AUTHORITY_HOST|login.microsoftonline.us|
+|AZURE_AUTHORITY_HOST|https://login.microsoftonline.us|
