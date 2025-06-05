@@ -75,7 +75,7 @@ STAT Uses the following permissions
 |Data.Read|Log Analytics API|Execute KQL queries against your Log Analytics workspace|
 |Directory.Read.All|Microsoft Graph API|Read Entra ID data in the Microsoft Graph to resolve/enrich entities|
 |AuditLog.Read.All|Mirosoft Graph API|Read authentication methods and SSPR reports for users|
-|MailboxSettings.Read|Mirosoft Graph API|Read users Out of Office settings|
+|MailboxSettings.Read|Mirosoft Graph API|Read users Out of Office settings and mail rules|
 |Mail.ReadBasic.All|Microsoft Graph API|Read basic mail properties (not body), used by Exchange Module|
 |RoleManagement.Read.Directory|Microsoft Graph API|Read privileged role information to enrich user data|
 |IdentityRiskyUser.Read.All|Microsoft Graph API|Read user risk information from Entra ID Identity Protection|
