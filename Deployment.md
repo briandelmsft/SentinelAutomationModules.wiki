@@ -79,10 +79,10 @@ STAT Uses the following permissions
 |Mail.ReadBasic.All|Microsoft Graph API|Read basic mail properties (not body), used by Exchange Module|
 |RoleManagement.Read.Directory|Microsoft Graph API|Read privileged role information to enrich user data|
 |IdentityRiskyUser.Read.All|Microsoft Graph API|Read user risk information from Entra ID Identity Protection|
+|SecurityAnalyzedMessage.Read.All|Microsoft Graph API|Read metadata and detection details for all emails (Coming soon)|
 |AdvancedQuery.Read.All|Microsoft Defender for Endpoint API|Query MDE data|
 |Machine.Read.All|Microsoft Defender for Endpoint API|Retrieve Machine inforamtion including risk level|
 |File.Read.All|Microsoft Defender for Endpoint API|Retrieve file information including known threats and GlobalPrevalence|
-|investigation.read|Microsoft Defender for Cloud Apps API|Retrieve user investigation priorities|
 |AdvancedHunting.Read.All|Microsoft 365 Security API|Execute KQL queries against the Microsoft 365 Security service|
 |Microsoft Sentinel Responder|Azure RBAC Role|Gives permissions to update incidents and read data from Sentinel. This is typically used by STAT to add comments to incidents.|
 
