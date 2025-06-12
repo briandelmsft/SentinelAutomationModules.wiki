@@ -15,8 +15,7 @@ This table indicates at which versions specific upgrade steps are required. If y
 
 |Upgrading to Release|[Upgrade Function App](#upgrading-the-function-app)|[Upgrade Connector](#Upgrading-the-connector)|[Add Permissions](#adding-permissions)|[Python Version](#upgrade-python)|
 |---|:--:|:---:|:---:|---:|
-|v1.5.0|✅️|✅️|✅️|3.10|
-|v2.0.0|✅️|❌|✅️|3.10|
+|v2.0.0|✅️|✅️|✅️|3.10|
 |v2.0.1|✅️|❌|❌|3.10|
 |v2.0.2|✅️|❌|❌|3.10|
 |v2.0.8|✅️|❌|❌|3.10|
