@@ -86,4 +86,4 @@ Coming soon.
 
 ## Release notes
 
-Release notes for each version of STATv2 can be found [here](https://github.com/briandelmsft/STAT-Function/releases)
+Release highlights for larger releases can be found in our [Discussions](https://github.com/briandelmsft/SentinelAutomationModules/discussions/categories/announcements) and more detailed release notes for each version of STATv2 can be found [here](https://github.com/briandelmsft/STAT-Function/releases)
