@@ -65,6 +65,10 @@ To work around this you must either:
 - Run the script from a device that is compliant with your conditional access policies OR
 - Create a temporary exception on the blocking conditional access policy to allow the script to run as the user account you are using
 
+### Quota exceeded for <REGION>: 0 VMs allowed, 1 VMs requested.. Try selecting different region or SKU. InvalidTemplateDeployment - SubscriptionIsOverQuotaForSku
+
+When deploying STAT in some regions, you may receive a quota error despite STAT using the consumption plan.  STAT's deployment explicitly deploys a consumption app service plan, however some regions block this deployment.  This can be worked around but not deploying the app service plan and letting Azure automatically create it.  To deploy STAT without the app service plan using this [deployment template](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fbriandelmsft%2FSentinelAutomationModules%2Fno_asp%2FDeploy%2Fstatdeploy.json/createUIDefinitionUri/https%3A%2F%2Fraw.githubusercontent.com%2Fbriandelmsft%2FSentinelAutomationModules%2Fno_asp%2FDeploy%2Fdeployui.json).  This will be implemented into the main deployment at a later date.
+
 ### Azure template deployment fails with *The custom API swagger is not valid*
 
 As of 4/23/2025 we are seeing some failures to deploy STAT in certain data center regions with the error:
@@ -73,7 +77,7 @@ As of 4/23/2025 we are seeing some failures to deploy STAT in certain data cente
 The custom API swagger is not valid: 'Error reading string. Unexpected token: StartObject. Path 'paths['/api/modules/base'].post.parameters[0].schema.default'.'
 ```
 
-This error appears to be related to the datacenter region you deploy to as not all regions are impacted.  No changes were made to the deployment template so we suspect this is an Azure issue.  Up to date information about this issue can be found [here](https://github.com/briandelmsft/SentinelAutomationModules/discussions/494)
+This error appears to be related to the datacenter region you deploy to as not all regions are impacted.  No changes were made to the deployment template so we suspect this is an Azure issue.  This issue has since been resolved
 
 ### Additional Troubleshoot - Debug Module
 
