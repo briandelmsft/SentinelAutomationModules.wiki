@@ -960,7 +960,25 @@ When scoring the Related Alerts module consider the following default scores are
 
 > Note: If ScorePerItem=True, the sum of all alert scores will be returned.  If ScorePerItem=False, only the score of the highest severity alert will be returned.
 
-Additionally, a score of 10 is added per unique MITRE tactic associated with the incident and any related alerts.
+Additionally, a score is added per unique MITRE tactic associated with the incident and any related alerts based on the below mappings:
+
+|Tactic|Score|
+|---|---|
+|Reconnaissance|2|
+|ResourceDevelopment|3|
+|InitialAccess|5|
+|Execution|5|
+|Persistence|6|
+|PrivilegeEscalation|8|
+|DefenseEvasion|8|
+|CredentialAccess|8|
+|Discovery|8|
+|LateralMovement|9|
+|CommandAndControl|10|
+|Exfiltration|12|
+|Impact|12|
+|InhibitResponseFunction|12|
+|ImpairProcessControl|12|
 
 ##### KQL Module Scoring
 
