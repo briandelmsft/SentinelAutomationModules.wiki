@@ -46,3 +46,12 @@ STAT v2 allows for an API by API level of control against which tenant the authe
 |LogAnalyticsTenantId|The tenant id to use when access the Log Analytics API to run KQL queries.|
 |M365DTenantId|The tenant id to use when accessing Microsoft 365 Defender APIs|
 |MDETenantId|The tenant id to use when accessing Microsoft Defender for Endpoint APIs|
+
+## Granting consent in the customer tenant
+
+Once the Multitenant service principal has been created in the service provider tenant and the GrantPermissions.ps1 script has been executed against it, the customer tenants will need to consent to this service principal.  The simplest way to do this is by the following URL and substituting the customer tenant IP and service provider client id
+
+`https://login.microsoftonline.com/{tenant-id}/adminconsent?client_id={app-client-id}`
+
+> [!NOTE]
+> Following this path may result in an error that the reply address is missing.  This can be ignored and you can verify it worked by visiting the customer environments Enterprise Applications to ensure the application has appeared with the correct permissions.
