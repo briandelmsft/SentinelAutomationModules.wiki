@@ -21,8 +21,7 @@ The Base Module has a new optional parameter called *MultiTenantConfig*.  In a m
 
 ```json
 {
-    "TenantId": "CustomerTenantGUID",
-    "MDCAUrl": "customer.region.portal.cloudappsecurity.com"
+    "TenantId": "CustomerTenantGUID"
 }
 ```
 
@@ -31,8 +30,7 @@ The Base Module has a new optional parameter called *MultiTenantConfig*.  In a m
 ```json
 {
     "ARMTenantId": "MSSPTenantGUID",
-    "TenantId": "CustomerTenantGUID",
-    "MDCAUrl": "customer.region.portal.cloudappsecurity.com"
+    "TenantId": "CustomerTenantGUID"
 }
 ```
 
@@ -48,4 +46,3 @@ STAT v2 allows for an API by API level of control against which tenant the authe
 |LogAnalyticsTenantId|The tenant id to use when access the Log Analytics API to run KQL queries.|
 |M365DTenantId|The tenant id to use when accessing Microsoft 365 Defender APIs|
 |MDETenantId|The tenant id to use when accessing Microsoft Defender for Endpoint APIs|
-|MDCAUrl|The tenant specific API endpoint to use when accessing MDCA (MDCA module only). Do not include *https://*|
