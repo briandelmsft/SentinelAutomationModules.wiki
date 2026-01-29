@@ -65,9 +65,11 @@ To work around this you must either:
 - Run the script from a device that is compliant with your conditional access policies OR
 - Create a temporary exception on the blocking conditional access policy to allow the script to run as the user account you are using
 
-### Quota exceeded for <REGION>: 0 VMs allowed, 1 VMs requested.. Try selecting different region or SKU. InvalidTemplateDeployment - SubscriptionIsOverQuotaForSku
+### STAT times out in high volume environment or when many modules are executed in parallel
 
-When deploying STAT in some regions, you may receive a quota error despite STAT using the consumption plan.  STAT's deployment explicitly deploys a consumption app service plan, however some regions block this deployment.  This can be worked around but not deploying the app service plan and letting Azure automatically create it.  To deploy STAT without the app service plan using this [deployment template](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fbriandelmsft%2FSentinelAutomationModules%2Fno_asp%2FDeploy%2Fstatdeploy.json/createUIDefinitionUri/https%3A%2F%2Fraw.githubusercontent.com%2Fbriandelmsft%2FSentinelAutomationModules%2Fno_asp%2FDeploy%2Fdeployui.json).  This will be implemented into the main deployment at a later date.
+By default an Azure Consumption function app in Python only executes a single worker process, which allows for only one module to execute at a time.  In most cases this is more than sufficient for STAT, but when executing many modules simultaneously you may encounter a timeout.
+
+To increase the number of worker processes you can add the application setting `FUNCTIONS_WORKER_PROCESS_COUNT` to the function app and set it to a value between 2 and 10.  See more [here](https://learn.microsoft.com/en-us/azure/azure-functions/functions-app-settings#functions_worker_process_count).
 
 ### Azure template deployment fails with *The custom API swagger is not valid*
 
