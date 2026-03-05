@@ -40,7 +40,7 @@ You can copy the value of the key directly into your clipboard and then paste it
 ### Does STAT work in GCC, GCC-H or DoD environments?
 
 > [!IMPORTANT]
-> STAT has only been tested and fully verified to work in Commercial and GCC environment.  GCC-H has been tested with some functional limitations and DoD has not been tested.  The Exposure modules will not work in GCC or DoD due to lack of exposure management data
+> STAT has only been tested and verified to work in Commercial and GCC-M environments.  It has been reported to function normally in GCC-H but functionality in DoD is unknown.  The Exposure modules will not work in GCC or DoD due to lack of [exposure management](https://learn.microsoft.com/security-exposure-management/microsoft-security-exposure-management).
 
 When using STAT in another cloud verify you are using the correct endpoints in the environment variables of the STAT function app.  At this time STAT will not deploy in DoD due to the lack of availability of the Azure functions consumption plan for Linux.
 
